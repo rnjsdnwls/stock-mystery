@@ -11,7 +11,7 @@
 :root{
   --paper:#e4efe9;--sheet:#f6faf8;--line:#b7cfc3;--line2:#d3e3da;
   --ink:#14233f;--ink2:#4d5d76;--ink3:#7d8ba0;
-  --up:#d1382b;--down:#2449b0;--hl:#f4e55c;--ok:#2e8a4a;
+  --up:#d1382b;--down:#2449b0;--hl:#f4e55c;--ok:#2e8a4a;--gossip:#fff6cf;
   --display:'Black Han Sans','Apple SD Gothic Neo',sans-serif;
   --body:'Gothic A1',system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
 }
@@ -22,6 +22,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 .n{font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--ink3)}
 .muted{color:var(--ink2)}
+q{quotes:'“' '”'}
 
 button{font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--sheet);padding:10px 18px;border-radius:6px;transition:background .12s,color .12s,transform .08s;min-height:44px}
 button:hover{background:#0a1528}
@@ -38,8 +39,8 @@ button.big{padding:15px 30px;font-size:18px;border-radius:8px}
 button.text{background:none;border:0;color:var(--ink2);padding:6px 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:0}
 button.text:hover{background:none;color:var(--ink)}
 :focus-visible{outline:3px solid var(--up);outline-offset:2px}
-input{font:inherit;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--ink);min-width:0}
-input:focus{border-color:var(--ink)}
+input,select{font:inherit;font-size:16px;background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--ink);min-width:0}
+input:focus,select:focus{border-color:var(--ink)}
 input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
 input[type=color]{width:40px;height:40px;padding:3px;cursor:pointer}
 
@@ -63,6 +64,7 @@ td.r,th.r{text-align:right}
 .status{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
 .status i{width:9px;height:9px;border-radius:50%;background:var(--ink3)}
 .status.ok i{background:var(--ok)}.status.bad i{background:var(--up)}
+.lab{font-size:13px;font-weight:800;color:var(--ink3)}
 
 /* 상단 */
 .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
@@ -73,6 +75,15 @@ td.r,th.r{text-align:right}
 .yr{padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink3);font-weight:800;font-size:14px;background:var(--sheet)}
 .yr.done{border-color:var(--ink2);color:var(--ink2);background:transparent}
 .yr.now{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+
+/* 올해의 사건 · 찌라시 */
+.yearnews{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.yearnews>div{background:var(--sheet);padding:16px 22px}
+.yearnews h3{font-size:clamp(24px,2.6vw,32px);margin:2px 0 6px}
+.yearnews p{margin:0;color:var(--ink2);font-size:15.5px;max-width:60ch}
+.yearnews .gossip{background:var(--gossip)}
+.yearnews .gossip q{display:block;font-weight:800;font-size:clamp(18px,1.8vw,22px);line-height:1.4;margin:4px 0 6px}
+@media(max-width:760px){.yearnews{grid-template-columns:1fr}}
 
 /* 시세판 */
 .board{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px}
@@ -121,19 +132,31 @@ details.admin[open] summary{margin-bottom:12px}
 .field{display:flex;flex-direction:column;gap:4px}
 .field label{font-size:13px;color:var(--ink2);font-weight:600}
 .field input{width:150px}
-.admin h3{font-size:17px;margin:16px 0 8px}
-.srow{display:grid;grid-template-columns:40px 1fr 130px;gap:8px;align-items:center;margin-bottom:8px}
+.admin h3{font-size:17px;margin:18px 0 8px}
+.srow{display:grid;grid-template-columns:40px minmax(0,1fr) 140px 130px;gap:8px;align-items:center;margin-bottom:8px;max-width:640px}
 .rtable input{width:100%;padding:7px 8px;min-width:64px}
+.rtable select{padding:7px 8px;font-size:14px;width:100%;min-width:150px}
+.rtable td{white-space:nowrap}
+.gt{font-size:13.5px;max-width:260px;white-space:normal!important}
+.tag{font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor;background:none;cursor:pointer;min-height:0}
+.tag.true{color:var(--up)}.tag.fake{color:var(--down)}
+.tag:hover{background:#fff}
 .startbar{text-align:center;margin-top:30px}
 .startbar .muted{margin-top:10px;font-size:14px}
 
 /* 결산 */
 .extra{position:relative;text-align:center;padding:26px 20px 30px;margin-bottom:22px}
 .extra .when{font-weight:800;color:var(--ink2)}
-.extra h2{font-size:clamp(30px,4.6vw,58px);margin-top:8px}
-.bigseal{position:absolute;right:6%;top:14px;width:118px;height:118px;border:4px solid var(--up);border-radius:50%;color:var(--up);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:30px;transform:rotate(-14deg);animation:press .6s cubic-bezier(.2,1.6,.4,1) .2s both}
+.extra h2{font-size:clamp(28px,4.2vw,52px);margin-top:8px;text-wrap:balance}
+.extra .sub{margin:10px 0 0;font-weight:800;font-size:18px}
+.bigseal{position:absolute;right:5%;top:14px;width:110px;height:110px;border:4px solid var(--up);border-radius:50%;color:var(--up);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:28px;transform:rotate(-14deg);animation:press .6s cubic-bezier(.2,1.6,.4,1) .2s both}
 .bigseal::after{content:'';position:absolute;inset:5px;border:1.5px solid var(--up);border-radius:50%}
-@media(max-width:700px){.bigseal{position:static;margin:0 auto 10px;width:84px;height:84px;font-size:22px}}
+@media(max-width:900px){.bigseal{position:static;margin:0 auto 10px;width:84px;height:84px;font-size:22px}}
+.factrow{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--gossip);margin-bottom:22px}
+.factrow q{display:block;font-weight:800;font-size:clamp(18px,2vw,24px);margin-top:4px}
+.verdict{font-family:var(--display);font-size:clamp(28px,3.4vw,40px);padding:6px 18px;border:4px solid var(--up);color:var(--up);border-radius:10px;transform:rotate(-6deg);animation:stamp .55s cubic-bezier(.2,1.6,.4,1) .5s both;white-space:nowrap}
+.verdict.fake{border-color:var(--down);color:var(--down)}
+@keyframes stamp{0%{transform:rotate(-6deg) scale(2.4);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
 .rank td{vertical-align:middle;font-variant-numeric:tabular-nums}
 .rank .place{font-family:var(--display);font-size:22px;width:56px}
 .rank .pname{font-weight:800;font-size:17px}
@@ -158,10 +181,14 @@ details.admin[open] summary{margin-bottom:12px}
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
 .phead h1{font-size:30px}
 .phead .when{font-weight:800;color:var(--ink2);font-size:14px}
-.wallet{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:4px}
+.wallet{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .wallet div{background:var(--sheet);padding:9px 12px;min-width:0}
 .wallet span{display:block;font-size:12.5px;color:var(--ink2);font-weight:600}
 .wallet b{font-family:var(--display);font-weight:400;font-size:clamp(15px,4.4vw,21px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pnews{display:block;width:100%;text-align:left;background:var(--gossip);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:600;font-size:14.5px;min-height:0}
+.pnews:hover{background:#fff1b0}
+.pnews div+div{margin-top:4px}
+.pnews .lab{margin-right:6px}
 .tabs{display:flex;gap:2px;border-bottom:1.5px solid var(--line);margin:14px 0}
 .tab{flex:1;background:none;color:var(--ink2);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 6px;margin-bottom:-1.5px;font-size:15px}
 .tab:hover{background:none;color:var(--ink)}
@@ -197,24 +224,43 @@ details.admin[open] summary{margin-bottom:12px}
 
 /* 수첩: 인장 찍힌 단서 */
 .clues{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
-.clue{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 86px 14px 16px}
+.clue{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 86px 14px 16px;text-align:left}
 .clue .meta{font-size:13px;color:var(--ink3);font-weight:600;margin-bottom:2px}
-.clue .txt{font-size:17px;font-weight:800;line-height:1.45}
+.clue .txt{font-size:17px;font-weight:800;line-height:1.45;color:var(--ink)}
 .clue.old{background:transparent}
 .clue.old .txt{color:var(--ink2);font-weight:600}
 .seal{position:absolute;right:12px;top:50%;width:60px;height:60px;margin-top:-30px;border:2.5px solid var(--up);border-radius:50%;color:var(--up);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-size:14px;line-height:1.05;transform:rotate(-12deg);opacity:.85}
 .seal::after{content:'';position:absolute;inset:3px;border:1px solid var(--up);border-radius:50%}
 .clue.old .seal{opacity:.35}
-.clue.fresh .seal{animation:press .5s cubic-bezier(.2,1.6,.4,1)}
+.clue.fresh .seal{animation:press .5s cubic-bezier(.2,1.6,.4,1) .15s both}
 @keyframes press{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.85}}
 .yearhead{font-weight:800;color:var(--ink2);margin:18px 0 8px;font-size:14px}
 .rates{list-style:none;margin:14px 0 0;padding:0}
 .rates li{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line2);font-weight:700}
+
+/* 팝업 */
+#pop.open{position:fixed;inset:0;z-index:100;background:rgba(20,35,63,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+.pbox{background:var(--sheet);border-radius:16px;width:min(440px,100%);max-height:88vh;overflow:auto;padding:26px 22px 18px;box-shadow:0 24px 60px rgba(20,35,63,.35);animation:rise .2s ease-out;text-align:center}
+.pbox h2{font-size:26px;margin-bottom:10px;text-wrap:balance}
+.pbox.bad h2{color:var(--up)}
+.pbody{color:var(--ink2);font-size:15.5px;line-height:1.6}
+.pbody b{color:var(--ink)}
+.pbody .big-n{font-family:var(--display);font-size:34px;color:var(--ink);margin:6px 0 4px}
+.pbody .clue{margin-top:6px}
+.pbody .box{text-align:left;background:var(--gossip);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.pbody .box p{margin:2px 0 0}
+.pbody .box q{display:block;font-weight:800;color:var(--ink);font-size:16.5px;margin-top:2px}
+.pbody .box.plain{background:#fff}
+.pbody .verdict{display:inline-block;font-size:26px;margin:14px 0 6px;border-width:3px}
+.pbtns{display:flex;gap:8px;margin-top:20px}
+.pbtns button{flex:1}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="pop"></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -224,19 +270,20 @@ const fmt = n => Math.round(n).toLocaleString('ko-KR');
 const won = n => fmt(n) + '원';
 const manwon = n => n % 10000 === 0 ? fmt(n / 10000) + '만 원' : won(n);
 const pct = (x, d = 1) => (x > 0 ? '+' : '') + x.toFixed(d) + '%';
-const sr = x => (x > 0 ? '+' : '') + (+x.toFixed(1));
 const sgnWon = n => (n > 0 ? '+' : n < 0 ? '-' : '') + fmt(Math.abs(n)) + '원';
 const cls = x => x > 0 ? 'up' : x < 0 ? 'down' : 'flat';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
 const clone = o => JSON.parse(JSON.stringify(o));
+const fillName = (t, n) => t.split('{n}').join(n);
 // 받침 유무로 조사 고르기 (한글이 아니면 받침 없음으로 처리)
 const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); };
 function loadJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function saveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function dropKey(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
-const START_YEAR = 2020, DAYS = 8, MAX_PLAYERS = 12, NSTOCK = 6, REPORT_WIDTH = 10;
+const START_YEAR = 2020, DAYS = 8, MAX_PLAYERS = 12, NSTOCK = 6;
 const yearStr = d => (START_YEAR + d - 1) + '년';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from({length: 4}, () => CODE_CHARS[rnd(CODE_CHARS.length)]).join('');
@@ -244,31 +291,115 @@ const hostId = c => 'emk-stock-' + c.toLowerCase();
 const joinURL = c => location.origin + location.pathname + '#' + c;
 const validIdx = i => Number.isInteger(i) && i >= 0 && i < NSTOCK;
 
+/* ===================== 팝업 ===================== */
+// 한 번에 하나씩, 들어온 순서대로 띄운다. 확인=true, 취소=false
+const popQ = []; let popOpen = false;
+function popup(o){
+  return new Promise(res => {
+    // 진행 알림은 최신 것만 남긴다 (폰을 안 보고 있던 사이 여러 해가 지나가도 하나만 뜨게)
+    if(o.group) for(let k = popQ.length - 1; k >= 0; k--) if(popQ[k].group === o.group){ popQ[k].res(true); popQ.splice(k, 1); }
+    popQ.push({...o, res}); if(!popOpen) nextPop();
+  });
+}
+function nextPop(){
+  const el = $('#pop'), o = popQ.shift();
+  if(!o){ popOpen = false; el.className = ''; el.innerHTML = ''; return; }
+  popOpen = true; el.className = 'open';
+  el.innerHTML = `<div class="pbox ${o.tone || ''}" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <h2 id="ptitle">${o.title}</h2>
+    ${o.html ? `<div class="pbody">${o.html}</div>` : ''}
+    <div class="pbtns">${o.cancel ? `<button class="line" data-v="0">${o.cancel}</button>` : ''}<button data-v="1">${o.ok || '확인'}</button></div>
+  </div>`;
+  const done = v => { document.removeEventListener('keydown', key); o.res(v); nextPop(); };
+  const key = e => { if(e.key === 'Escape') done(!o.cancel); };
+  el.onclick = e => { const b = e.target.closest('[data-v]'); if(b) done(b.dataset.v === '1'); else if(e.target === el) done(!o.cancel); };
+  document.addEventListener('keydown', key);
+  el.querySelector('[data-v="1"]').focus();
+}
+const ask = (title, html, ok = '확인', cancel = '취소') => popup({title, html, ok, cancel});
+const notice = (title, html = '', tone = '') => popup({title, html, tone});
+
+/* ===================== 게임 데이터 ===================== */
 const TIERS = {
-  rumor:   {name:'시장 소문',        seal:'소문',   desc:'올해 종목들 사이의 관계를 하나 알려줘요. 예를 들면 "A의 등락률은 B보다 높다", "올해 오르는 종목은 3개다". 여러 개를 모아 맞춰보세요.'},
-  report:  {name:'애널리스트 리포트', seal:'리포트', desc:`고른 종목의 올해 등락률이 들어 있는 ${REPORT_WIDTH}%p 폭의 구간을 알려줘요. 구간이 0%를 걸치면 오를지 내릴지는 직접 추리해야 해요.`},
-  insider: {name:'내부자 정보',       seal:'기밀',   desc:'고른 종목의 올해 등락률을 정확히 알려줘요.'}
+  rumor:   {name:'시장 소문',        seal:'소문',   desc:'고른 종목에 대해 떠도는 소문이에요. 맞을 때가 많지만 열에 셋은 헛소문이에요. 여러 번 들어보고 판단하세요.'},
+  report:  {name:'애널리스트 리포트', seal:'리포트', desc:'고른 종목이 올해 좋아질지 나빠질지, 크게인지 조금인지 전문가 의견을 알려줘요. 틀리지 않아요.'},
+  insider: {name:'내부자 정보',       seal:'기밀',   desc:'회사 안에서 새어 나온 소식과 내부 분위기예요. 얼마나 크게 움직일지까지 짐작할 수 있어요.'}
 };
+const SECTORS = {elec:'전자', bio:'바이오', energy:'에너지', mobility:'모빌리티', soft:'소프트웨어', robot:'로봇'};
 const STOCKS = [
-  {name:'한빛전자',       price:50000, color:'#d1382b'},
-  {name:'푸른바이오',     price:30000, color:'#2f7fc1'},
-  {name:'대한에너지',     price:80000, color:'#c98a00'},
-  {name:'미래모빌리티',   price:20000, color:'#2e8a4a'},
-  {name:'소프트웨이브',   price:45000, color:'#7a44b0'},
-  {name:'스마트로보틱스', price:15000, color:'#13808a'}
+  {name:'한빛전자',       price:50000, color:'#d1382b', sector:'elec'},
+  {name:'푸른바이오',     price:30000, color:'#2f7fc1', sector:'bio'},
+  {name:'대한에너지',     price:80000, color:'#c98a00', sector:'energy'},
+  {name:'미래모빌리티',   price:20000, color:'#2e8a4a', sector:'mobility'},
+  {name:'소프트웨이브',   price:45000, color:'#7a44b0', sector:'soft'},
+  {name:'스마트로보틱스', price:15000, color:'#13808a', sector:'robot'}
 ];
-// 사이트 코드가 공개돼 있으니 정답(등락률)은 사회자 브라우저에서 무작위로 만든다
-const randRates = () => Array.from({length: DAYS - 1}, () => Math.round((Math.random() * 30 - 15) * 2) / 2);
-const defaultSettings = () => ({initialCash: 10000000, cost: {rumor:100000, report:400000, insider:1000000}, stocks: STOCKS.map(s => ({...s, rates: randRates()}))});
-function validSettings(s){
-  return s && typeof s.initialCash === 'number' && s.cost && Object.keys(TIERS).every(k => typeof s.cost[k] === 'number') &&
+// 등락률 → 소식 세기. 숫자는 절대 보여주지 않는다
+const band = r => r >= 10 ? 3 : r >= 4 ? 2 : r > 0 ? 1 : r === 0 ? 0 : r > -4 ? -1 : r > -10 ? -2 : -3;
+const NEWS = {
+  elec: {3:['{n}, 세계 최초 차세대 반도체 양산 성공','{n} 신형 스마트폰, 출시 첫날 전 세계 품절'], 2:['{n}, 해외 대형 고객사와 반도체 공급 계약','{n}, 주문이 밀려 공장 증설 결정'], 1:['{n} 신제품 반응 무난, 판매 조금 늘어','{n}, 부품 원가 조금 절감'],
+         '-1':['{n} 신제품 출시 한 달 연기','{n}, 경쟁사 신제품에 고객 일부 이탈'], '-2':['{n} 주력 칩에서 발열 문제 발견','{n} 해외 공장 가동 일시 중단'], '-3':['{n} 스마트폰 배터리 폭발 사고, 전량 리콜','{n} 핵심 반도체 기술 경쟁사로 유출']},
+  bio: {3:['{n}, 외계 바이러스 치료제 개발 성공','{n} 신약, 임상 3상 최종 통과'], 2:['{n}, 해외 제약사에 신약 기술 수출','{n} 백신, 여러 나라에서 사용 승인'], 1:['{n} 건강기능식품 판매 꾸준히 증가','{n}, 신약 임상 2상 순조롭게 진행 중'],
+        '-1':['{n} 임상 결과 발표 연기','{n}, 연구소 이전으로 일정 조금 밀려'], '-2':['{n} 신약에서 부작용 사례 보고','{n} 주력 의약품 가격 인하 결정'], '-3':['{n} 임상 3상 실패, 신약 개발 전면 중단','{n} 공장에서 불량 의약품 대량 적발']},
+  energy: {3:['{n}, 핵융합 발전 실험 세계 최초 성공','{n}, 우주 태양광 발전소 사업 단독 수주'], 2:['{n} 해외 대형 발전소 수주','{n}, 에너지 가격 올라 실적 개선 기대'], 1:['{n} 전기 요금 소폭 인상 승인','{n}, 신규 풍력 단지 가동 시작'],
+           '-1':['{n} 발전소 정기 점검으로 가동률 하락','{n}, 따뜻한 겨울에 난방 수요 줄어'], '-2':['{n}, 유가 급락으로 실적 부진 우려','{n} 해외 광산 개발 사업 차질'], '-3':['{n} 발전소 대형 사고, 가동 전면 중단','{n} 대규모 회계 부정 적발']},
+  mobility: {3:['{n}, 완전 자율주행차 상용화 성공','{n} 비행 자동차, 사전 예약 100만 대 돌파'], 2:['{n} 전기차 해외 판매 급증','{n}, 대형 배터리 공장 완공'], 1:['{n} 신형 전기 스쿠터 출시','{n}, 충전소 늘어 판매 조금 증가'],
+             '-1':['{n} 일부 차량 소프트웨어 업데이트 지연','{n}, 신차 디자인에 엇갈린 반응'], '-2':['{n} 배터리 결함으로 대규모 리콜','{n} 부품 공급 끊겨 생산 감소'], '-3':['{n} 자율주행차 연쇄 사고, 판매 중지 명령','{n} 주력 공장 화재로 생산 멈춰']},
+  soft: {3:['{n} AI 서비스, 출시 한 달 만에 가입자 1억 명','{n} 신작 게임, 전 세계 다운로드 1위'], 2:['{n}, 대기업과 클라우드 장기 계약','{n} 메신저 앱 해외 이용자 급증'], 1:['{n} 유료 구독자 꾸준히 증가','{n}, 앱 업데이트 반응 무난'],
+         '-1':['{n} 서비스 하루 동안 접속 장애','{n}, 신규 서비스 출시 일정 연기'], '-2':['{n} 대규모 개인정보 유출','{n} 기대작 게임 흥행 부진'], '-3':['{n} 핵심 개발자 집단 퇴사, 서비스 존폐 위기','{n} 해킹으로 서버 전체 마비']},
+  robot: {3:['{n}, 차세대 휴머노이드 로봇 개발 성공','{n} 로봇, 외계인 방어 작전에 대량 투입 확정'], 2:['{n} 물류 로봇 대량 수주','{n}, 해외 자동차 공장에 로봇 공급 계약'], 1:['{n} 청소 로봇 신제품 출시','{n}, 로봇 부품 국산화 조금씩 진행'],
+          '-1':['{n} 로봇 시연회에서 작은 오작동','{n}, 신제품 출시 석 달 연기'], '-2':['{n} 공장 로봇 결함으로 리콜','{n} 주요 고객사와 계약 해지'], '-3':['{n} 로봇 폭주 사고, 정부 조사 착수','{n} 핵심 기술 특허 소송 패소']}
+};
+const FLAT = ['{n}, 올해는 큰 소식 없이 조용할 듯','{n}, 신제품도 사고도 없는 평범한 한 해'];
+const MOOD = {3:'내부는 축제 분위기래요.', 2:'직원들 표정이 밝대요.', 1:'그럭저럭 괜찮다는 분위기예요.', 0:'별일 없다는 분위기예요.', '-1':'살짝 걱정하는 눈치예요.', '-2':'분위기가 꽤 무겁대요.', '-3':'밤새 비상 회의가 열렸대요.'};
+
+// 연도별 사건: 모두에게 공개되고, 분야별로 등락률에 더해진다 (tfx는 지목된 회사 하나에만)
+const EVENTS = {
+  calm:    {name:'조용한 한 해',          fx:{}, desc:'특별한 사건 없이 지나가는 한 해예요. 회사마다 자기 실력대로 움직여요.'},
+  virus:   {name:'외계 바이러스 대유행',   fx:{bio:12, soft:6, elec:2, mobility:-8, energy:-4, robot:-2}, desc:'외계 바이러스가 전 세계로 퍼졌어요. 사람들이 집 밖에 안 나가고, 병원은 쉴 틈이 없어요.'},
+  war:     {name:'외계 함대와 전쟁 발발',  fx:{robot:10, energy:8, bio:2, elec:-4, mobility:-8, soft:-3}, desc:'외계 함대가 지구 궤도에 나타나 전쟁이 시작됐어요. 방어 무기와 에너지가 급해졌고, 사람들은 여행을 멈췄어요.'},
+  truce:   {name:'외계인과 휴전 협정',     fx:{mobility:8, elec:5, soft:3, robot:-6, energy:-5}, desc:'긴 싸움 끝에 휴전 협정을 맺었어요. 사람들이 다시 여행하고 물건을 사기 시작해요.'},
+  rate:    {name:'금리 대폭 인상',         fx:{elec:-5, bio:-5, energy:-3, mobility:-5, soft:-8, robot:-6}, desc:'중앙은행이 금리를 크게 올렸어요. 돈 빌리기가 어려워져서 회사들이 투자를 줄여요.'},
+  money:   {name:'정부의 돈 풀기',         fx:{elec:5, bio:4, energy:4, mobility:6, soft:5, robot:4}, desc:'정부가 경기를 살리려고 국민에게 지원금을 나눠줬어요. 다들 지갑을 열어요.'},
+  ai:      {name:'AI 열풍',               fx:{soft:10, elec:8, robot:6, energy:2}, desc:'인공지능이 세상을 바꾼다는 기대에 투자자들이 몰려들어요. 칩, 소프트웨어, 로봇이 주목받아요.'},
+  oil:     {name:'기름값 폭등',            fx:{energy:12, mobility:-10, elec:-2}, desc:'외계인이 유전 지대를 점령해 기름값이 치솟았어요. 에너지 회사는 웃고, 차는 덜 팔려요.'},
+  scandal: {name:'회장님 불륜 스캔들',      fx:{}, tfx:-12, desc:'{n} 회장의 불륜이 폭로돼 온 나라가 시끄러워요. 이혼 소송으로 회장 지분까지 흔들려요.'},
+  arrest:  {name:'회장님 횡령 구속',        fx:{}, tfx:-15, desc:'{n} 회장이 회삿돈을 빼돌린 혐의로 구속됐어요. 회사 경영에 큰 구멍이 생겼어요.'},
+  star:    {name:'회장님 방송 대박',        fx:{}, tfx:10, desc:'{n} 회장이 예능에 나와 국민 스타가 됐어요. 회사 제품까지 덩달아 불티나게 팔려요.'}
+};
+// 찌라시: 모두에게 공개. 사실이면 지목된 회사가 크게 움직이고, 구라면 아무 일도 없다. 장이 끝나면 정체가 밝혀진다
+const GOSSIP = {
+  up:   ['{n}, 외계인과 비밀 기술 계약을 맺었다더라','{n}, 정부 초대형 사업을 따냈다더라','{n} 신제품, 몰래 써본 사람들이 극찬했다더라'],
+  down: ['{n} 회장, 불륜이 들통나서 이혼 소송 중이라더라','{n}, 회계 장부를 조작했다더라','{n} 공장에서 외계 폐기물을 몰래 버렸다더라']
+};
+const GOSSIP_FX = 10;
+const randYear = () => ({ev: pick(Object.keys(EVENTS)), target: rnd(NSTOCK), gossip: {target: rnd(NSTOCK), up: Math.random() < .5, truth: Math.random() < .5, k: rnd(3)}});
+function yearFx(y, i, sector){
+  const E = EVENTS[y.ev] || EVENTS.calm, g = y.gossip;
+  let f = (E.fx[sector] || 0) + (E.tfx && y.target === i ? E.tfx : 0);
+  if(g.truth && g.target === i) f += g.up ? GOSSIP_FX : -GOSSIP_FX;
+  return f;
+}
+const actualRate = (s, i, d, years) => Math.max(-30, Math.min(30, s.rates[d] + yearFx(years[d], i, s.sector)));
+const eventInfo = (y, stocks) => { const E = EVENTS[y.ev] || EVENTS.calm; return {name: E.name, desc: fillName(E.desc, stocks[y.target].name)}; };
+const gossipText = (y, stocks) => fillName(GOSSIP[y.gossip.up ? 'up' : 'down'][y.gossip.k], stocks[y.gossip.target].name);
+
+// 사이트 코드가 공개돼 있으니 정답(기본 등락률·사건·찌라시)은 사회자 브라우저에서 무작위로 만든다
+const randRates = () => Array.from({length: DAYS - 1}, () => Math.round((Math.random() * 24 - 12) * 2) / 2);
+const defaultSettings = () => ({initialCash: 10000000, cost: {rumor:100000, report:400000, insider:1000000},
+  stocks: STOCKS.map(s => ({...s, rates: randRates()})), years: Array.from({length: DAYS - 1}, randYear)});
+function fixSettings(s){
+  if(!(s && typeof s.initialCash === 'number' && s.cost && Object.keys(TIERS).every(k => typeof s.cost[k] === 'number') &&
     Array.isArray(s.stocks) && s.stocks.length === NSTOCK &&
-    s.stocks.every(x => x && typeof x.name === 'string' && typeof x.price === 'number' && Array.isArray(x.rates) && x.rates.length === DAYS - 1);
+    s.stocks.every(x => x && typeof x.name === 'string' && typeof x.price === 'number' && Array.isArray(x.rates) && x.rates.length === DAYS - 1))) return defaultSettings();
+  s.stocks.forEach((x, i) => { if(!SECTORS[x.sector]) x.sector = STOCKS[i].sector; });
+  if(!Array.isArray(s.years) || s.years.length !== DAYS - 1 || !s.years.every(y => y && EVENTS[y.ev] && y.gossip)) s.years = Array.from({length: DAYS - 1}, randYear);
+  return s;
 }
 const nextPrice = (p, r) => Math.max(10, Math.round(p * (1 + r / 100) / 10) * 10);
 const holdValue = (hold, prices) => hold.reduce((s, h, i) => s + h.qty * prices[i], 0);
 
-/* ===================== 차트 ===================== */
+/* ===================== 그림 조각 ===================== */
 function niceStep(raw){ const mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag; }
 function chartSVG(series, shown){
   const W = 860, H = 360, L = 54, R = 130, T = 16, B = 34;
@@ -297,9 +428,13 @@ function chartSVG(series, shown){
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;font-family:inherit" role="img" aria-label="종목별 등락률 그래프">${g}</svg>`;
 }
 function stockChart(stocks, prices, shown){
-  const series = stocks.map((s, i) => ({name: s.name, color: s.color, vals: prices.map(p => (p[i] / prices[0][i] - 1) * 100)}));
+  const series = stocks.map((s, i) => ({name: s.name, color: esc(s.color), vals: prices.map(p => (p[i] / prices[0][i] - 1) * 100)}));
   return chartSVG(series, shown) + `<div class="legend">${stocks.map(s => `<span><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}</span>`).join('')}</div>`;
 }
+const clueCard = (c, cls2 = '') => `<div class="clue ${cls2}"><div class="meta">${esc((TIERS[c.tier] || {}).name || '')}</div><div class="txt">${esc(c.text)}</div><span class="seal" aria-hidden="true">${esc((TIERS[c.tier] || {}).seal || '')}</span></div>`;
+const yearBox = y => `<div class="box plain"><span class="lab">올해의 사건</span><b style="display:block;font-size:17px">${esc(y.event.name)}</b><p>${esc(y.event.desc)}</p></div>
+  <div class="box"><span class="lab">찌라시</span><q>${esc(y.gossip)}</q><p style="font-size:13.5px">사실인지 구라인지는 장이 끝나야 밝혀져요.</p></div>`;
+const verdictHTML = truth => `<span class="verdict ${truth ? '' : 'fake'}">${truth ? '사실이었다' : '구라였다'}</span>`;
 
 /* ===================== 시작 ===================== */
 let role = null;
@@ -316,7 +451,7 @@ function renderLanding(code = '', err = ''){
   const saved = loadJSON('emk-join');
   $('#app').innerHTML = `<div class="phone" style="padding-top:36px">
     <h1 style="font-size:clamp(34px,9vw,46px)">지구침략 주식 투자대회</h1>
-    <p class="muted" style="font-weight:600;margin:6px 0 22px">정보를 사고, 단서를 맞춰 올해 주가를 추리하는 게임</p>
+    <p class="muted" style="font-weight:600;margin:6px 0 22px">뉴스와 찌라시, 내부 정보를 모아 올해 주가를 추리하는 게임</p>
     <section class="sheet">
       <h2 style="font-size:24px;margin-bottom:12px">참가하기</h2>
       ${err ? `<div class="flash bad">${esc(err)}</div>` : ''}
@@ -343,25 +478,23 @@ function renderLanding(code = '', err = ''){
   if(!$('#jcode').value) $('#jcode').focus(); else if(!$('#jname').value) $('#jname').focus();
 }
 
-/* ===================== 단서 생성 (사회자) ===================== */
-function rumorFacts(d){
-  const S = game.cfg.stocks, r = S.map(s => s.rates[d - 1]), N = S.map(s => s.name), n = S.length, f = [];
-  for(let i = 0; i < n; i++) for(let j = i + 1; j < n; j++){
-    if(r[i] !== r[j]){ const [a, b] = r[i] > r[j] ? [i, j] : [j, i]; f.push(`${N[a]}의 올해 등락률은 ${N[b]}보다 높다.`); }
-    if(r[i] && r[j]) f.push(`${josa(N[i], '과', '와')} ${josa(N[j], '은', '는')} 올해 ${(r[i] > 0) === (r[j] > 0) ? '같은' : '반대'} 방향으로 움직인다.`);
-  }
-  f.push(`올해 오르는 종목은 ${r.filter(x => x > 0).length}개다.`);
-  const pair = (k, word) => {
-    if(r.filter(x => x === r[k]).length > 1) return;
-    let o = rnd(n - 1); if(o >= k) o++;
-    const [a, b] = Math.random() < .5 ? [k, o] : [o, k];
-    f.push(`올해 등락률이 가장 ${word} 종목은 ${N[a]}, ${N[b]} 중 하나다.`);
-  };
-  pair(r.indexOf(Math.max(...r)), '높은');
-  pair(r.indexOf(Math.min(...r)), '낮은');
-  return f;
+/* ===================== 단서 만들기 (사회자) ===================== */
+function newsLine(i, b){
+  const s = game.cfg.stocks[i], list = b === 0 ? FLAT : (NEWS[s.sector] || NEWS[STOCKS[i].sector])[b];
+  return fillName(pick(list), s.name);
 }
-function reportRange(r){ const lo = Math.floor((r - Math.random() * (REPORT_WIDTH - 1)) * 2) / 2; return [lo, lo + REPORT_WIDTH]; }
+function makeClue(tier, i){
+  const s = game.cfg.stocks[i], b = band(s.rates[game.day - 1]);
+  if(tier === 'rumor'){
+    const shown = Math.random() < 0.3 ? (b === 0 ? pick([2, -2]) : -b) : b; // 열에 셋은 헛소문
+    return pick(['증권가 메신저에 "{h}"라는 말이 돌아요.', '"{h}"라는 소문을 들었어요. 출처는 몰라요.', '택시 기사님이 그러는데 "{h}"래요.']).replace('{h}', () => newsLine(i, shown));
+  }
+  if(tier === 'report'){
+    const view = b >= 3 ? '크게 좋아질' : b > 0 ? '조금 좋아질' : b === 0 ? '지금과 비슷할' : b > -3 ? '조금 나빠질' : '크게 나빠질';
+    return `${b > 0 ? '매수' : b < 0 ? '매도' : '중립'} 의견. ${s.name}의 올해 실적은 ${view} 것으로 보입니다.`;
+  }
+  return `${newsLine(i, b)}. ${MOOD[b]}`;
+}
 
 /* ===================== 사회자 ===================== */
 let peer = null, settings = null, game = null, netState = 'connecting';
@@ -375,10 +508,9 @@ function hostBoot(code){
   role = 'host';
   saveJSON('emk-host', {code});
   history.replaceState(null, '', location.pathname);
-  settings = loadJSON('emk-settings');
-  if(!validSettings(settings)){ settings = defaultSettings(); saveSettings(); }
+  settings = fixSettings(loadJSON('emk-settings')); saveSettings();
   game = loadJSON('emk-game');
-  if(!game || game.code !== code || !game.phase) game = {code, phase: 'lobby', players: []};
+  if(!game || game.code !== code || !game.phase || (game.cfg && !game.cfg.years)) game = {code, phase: 'lobby', players: []};
   saveGame();
   $('#app').innerHTML = '';
   openHostPeer();
@@ -397,20 +529,20 @@ function openHostPeer(){
   pr.on('error', e => {
     if(pr !== peer) return;
     if(e.type === 'unavailable-id'){ setNet('taken'); pr.destroy(); setTimeout(() => { if(role === 'host' && pr === peer) openHostPeer(); }, 4000); }
-    else if(e.type === 'browser-incompatible'){ setNet('offline'); }
-    else if(!pr.open){ setNet('reconnecting'); }
+    else if(e.type === 'browser-incompatible') setNet('offline');
+    else if(!pr.open) setNet('reconnecting');
   });
 }
 const netHTML = () => `<span class="status ${NET[netState][1]}" id="netst"><i></i>${NET[netState][0]}${netState === 'taken' ? ` <button class="text" onclick="changeCode()">새 코드로 열기</button>` : ''}</span>`;
 function setNet(s){ netState = s; const el = $('#netst'); if(el) el.outerHTML = netHTML(); }
-function changeCode(){
-  if(!confirm('새 방 코드로 다시 열까요? 이미 들어온 참가자는 새 코드로 다시 들어와야 해요.')) return;
+async function changeCode(){
+  if(!await ask('새 방 코드로 열까요?', '이미 들어온 참가자는 새 코드로 다시 들어와야 해요.', '새 코드로 열기')) return;
   if(peer) peer.destroy();
   game.code = newCode(); saveJSON('emk-host', {code: game.code}); saveGame();
   $('#app').innerHTML = ''; openHostPeer(); render();
 }
-function closeRoom(){
-  if(!confirm('방을 닫을까요? 게임 진행 상황이 지워지고 참가자 연결이 모두 끊겨요.')) return;
+async function closeRoom(){
+  if(!await ask('방을 닫을까요?', '게임 진행 상황이 지워지고 참가자 연결이 모두 끊겨요.', '방 닫기')) return;
   conns.forEach(c => { try{ c.send({t: 'closed'}); }catch(e){} });
   setTimeout(() => { if(peer) peer.destroy(); peer = null; conns.clear(); dropKey('emk-host'); dropKey('emk-game'); game = null; renderLanding(); }, 300);
 }
@@ -428,12 +560,14 @@ function sync(){
 function viewFor(p){
   const v = {t: 'state', phase: game.phase, code: game.code, name: p.name, players: game.players.map(x => x.name)};
   if(game.phase === 'lobby') return v;
-  const cfg = game.cfg;
+  const cfg = game.cfg, yr = cfg.years[game.day - 1];
   Object.assign(v, {day: game.day, prices: game.prices, stocks: cfg.stocks.map(s => ({name: s.name, color: s.color})), cost: cfg.cost, initialCash: cfg.initialCash,
     me: {cash: p.cash, hold: p.hold, clues: p.clues, log: p.log, infoSpent: p.infoSpent, ready: !!p.ready}});
+  if(game.phase === 'play' && yr) v.year = {event: eventInfo(yr, cfg.stocks), gossip: gossipText(yr, cfg.stocks)};
   if(game.phase === 'mid'){
     const pr = game.prices[game.day], tots = game.players.map(x => x.cash + holdValue(x.hold, pr)).sort((a, b) => b - a), mine = p.cash + holdValue(p.hold, pr);
-    Object.assign(v, {yearRates: cfg.stocks.map(s => s.rates[game.day - 1]), total: mine, rank: tots.indexOf(mine) + 1, n: tots.length});
+    Object.assign(v, {yearRates: cfg.stocks.map(s => s.rates[game.day - 1]), total: mine, rank: tots.indexOf(mine) + 1, n: tots.length,
+      fact: {gossip: gossipText(yr, cfg.stocks), truth: !!yr.gossip.truth, event: eventInfo(yr, cfg.stocks).name}});
   }
   if(game.phase === 'result'){
     const rk = ranking(), x = rk.find(r => r.p === p);
@@ -478,11 +612,12 @@ function onJoin(c, d){
   if(old && old !== c) try{ old.close(); }catch(e){}
   sync();
 }
-function kick(i){
-  const p = game.players[i]; if(!p || !confirm(`${p.name} 님을 참가자 목록에서 뺄까요?`)) return;
+async function kick(i){
+  const p = game.players[i]; if(!p) return;
+  if(!await ask(`${esc(p.name)} 님을 뺄까요?`, '참가자 목록에서 빠지고 연결이 끊겨요.', '빼기')) return;
   const c = conns.get(p.pid);
   if(c){ try{ c.send({t: 'err', text: '사회자가 참가 목록에서 뺐어요.'}); }catch(e){} setTimeout(() => c.close(), 300); conns.delete(p.pid); }
-  game.players.splice(i, 1); sync();
+  game.players.splice(game.players.indexOf(p), 1); sync();
 }
 
 function doTrade(p, type, i, q){
@@ -500,29 +635,18 @@ function doTrade(p, type, i, q){
     p.cash += q * price; h.qty -= q; h.cost = h.qty ? avg * h.qty : 0;
   }
   p.log.push({type, day: game.day, name: nm, qty: q, price});
-  return {ok: true, kind: 'trade', text: `${nm} ${fmt(q)}주 ${type === 'buy' ? '매수' : '매도'} 완료`};
+  return {ok: true, kind: 'trade', title: `${type === 'buy' ? '매수' : '매도'} 완료`, text: `${nm} ${fmt(q)}주를 ${type === 'buy' ? '샀어요' : '팔았어요'}.`, cash: p.cash};
 }
 function doInfo(p, tier, i){
   if(game.phase !== 'play') return {ok: false, text: '지금은 정보를 살 수 없어요.'};
-  if(!Object.prototype.hasOwnProperty.call(TIERS, tier) || (tier !== 'rumor' && !validIdx(i))) return {ok: false, text: '잘못된 요청이에요.'};
+  if(!Object.prototype.hasOwnProperty.call(TIERS, tier) || !validIdx(i)) return {ok: false, text: '잘못된 요청이에요.'};
   if(game.day === DAYS) return {ok: false, text: '마지막 해에는 살 정보가 없어요.'};
-  const d = game.day, S = game.cfg.stocks, c = game.cfg.cost[tier];
-  if(c > p.cash) return {ok: false, text: '현금이 부족해서 이 정보를 살 수 없어요.'};
-  let text;
-  if(tier === 'rumor'){
-    const owned = new Set(p.clues.filter(x => x.day === d).map(x => x.text));
-    const pool = rumorFacts(d).filter(x => !owned.has(x));
-    if(!pool.length) return {ok: false, text: '올해 들을 수 있는 소문은 모두 들었어요.'};
-    text = pool[rnd(pool.length)];
-  }else{
-    const r = S[i].rates[d - 1];
-    if(tier === 'report'){ const [lo, hi] = reportRange(r); text = `${S[i].name}의 올해 등락률은 ${sr(lo)}% ~ ${sr(hi)}% 사이다.`; }
-    else text = `${S[i].name}의 올해 등락률은 정확히 ${pct(r)}다.`;
-  }
-  p.cash -= c; p.infoSpent += c;
-  p.clues.push({day: d, tier, text});
-  p.log.push({type: 'info', day: d, name: tier === 'rumor' ? TIERS[tier].name : `${S[i].name} ${TIERS[tier].name}`, amount: c});
-  return {ok: true, kind: 'info', text: '새 단서를 수첩에 적었어요.'};
+  const c = game.cfg.cost[tier];
+  if(c > p.cash) return {ok: false, text: `현금이 부족해요. 이 정보는 ${manwon(c)}이에요.`};
+  const clue = {day: game.day, tier, text: makeClue(tier, i)};
+  p.cash -= c; p.infoSpent += c; p.clues.push(clue);
+  p.log.push({type: 'info', day: game.day, name: `${game.cfg.stocks[i].name} ${TIERS[tier].name}`, amount: c});
+  return {ok: true, kind: 'info', clue, cash: p.cash};
 }
 
 /* ---------- 사회자 화면 ---------- */
@@ -577,20 +701,17 @@ function renderLobby(){
           <div class="startbar" style="margin-top:22px"><button class="big" id="startBtn" onclick="startGame()">게임 시작</button><div class="muted" id="startHint"></div></div>
         </section>
       </div>
-      <div class="lobby">
-        <section class="sheet">${adminHTML()}</section>
-        <section class="sheet howto">
-          <h3>게임 방법</h3>
-          <ol>
-            <li>참가자는 자기 폰에서 주식을 사고팔아요.</li>
-            <li>올해 등락률이 궁금하면 폰에서 <b>정보</b>를 사세요. 단서는 산 사람 폰의 수첩에만 보여요.</li>
-            <li>싼 정보는 흐릿하고 비싼 정보는 정확해요. 단서를 모아 어느 종목이 오를지 추리하세요.</li>
-            <li>모두 거래를 마치면 사회자가 이 화면에서 장을 마감해요. 그때 올해 등락률이 공개되고 주가가 바뀌어요.</li>
-            <li>${yearStr(DAYS)} 종가로 모두 팔아서, 정보값을 뺀 최종 자산이 가장 많은 사람이 이겨요.</li>
-          </ol>
-          <p class="muted" style="font-size:14px;margin:12px 0 0">이 창이 게임 서버예요. 끝날 때까지 닫지 말고, 노트북이 잠들지 않게 해주세요. 새로고침해도 진행 상황은 남아요.</p>
-        </section>
-      </div>
+      <section class="sheet" style="margin-bottom:22px" id="adminBox">${adminHTML()}</section>
+      <section class="sheet howto">
+        <h3>게임 방법</h3>
+        <ol>
+          <li>매년 장이 열리면 <b>올해의 사건</b>과 <b>찌라시</b>가 모두에게 공개돼요. 사건은 분야별로 주가를 흔들고, 찌라시는 사실일 수도 구라일 수도 있어요.</li>
+          <li>참가자는 자기 폰에서 주식을 사고팔고, <b>정보</b>를 사요. 정보는 숫자가 아니라 소문, 전문가 의견, 내부 소식으로 나와요. 단서는 산 사람 폰에만 보여요.</li>
+          <li>모두 거래를 마치면 사회자가 이 화면에서 장을 마감해요. 실제 등락률과 찌라시의 정체가 공개돼요.</li>
+          <li>${yearStr(DAYS)} 종가로 모두 팔아서, 정보값을 뺀 최종 자산이 가장 많은 사람이 이겨요.</li>
+        </ol>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">이 창이 게임 서버예요. 끝날 때까지 닫지 말고, 노트북이 잠들지 않게 해주세요. 새로고침해도 진행 상황은 남아요.</p>
+      </section>
     </div>`;
     drawQR(); bindAdmin();
   }
@@ -607,67 +728,101 @@ function drawQR(){
   el.innerHTML = q.createSvgTag({cellSize: 6, margin: 0, scalable: true});
 }
 function copyLink(btn){
-  navigator.clipboard.writeText(joinURL(game.code)).then(() => { btn.textContent = '복사했어요'; }, () => { btn.textContent = '복사가 안 돼요. 주소를 직접 알려주세요'; });
+  navigator.clipboard.writeText(joinURL(game.code)).then(() => { btn.textContent = '복사했어요'; }, () => notice('복사가 안 돼요', `주소를 직접 알려주세요.<br><b>${esc(joinURL(game.code))}</b>`));
 }
 function adminHTML(){
+  const S = settings.stocks;
   return `<details class="admin" id="adm">
     <summary><h2>사회자 설정</h2><span>펼치기 / 접기</span></summary>
-    <div class="warn">여기에 정답(연도별 등락률)이 있어요. 프로젝터에 띄우기 전에 꼭 접어주세요.</div>
+    <div class="warn">여기에 정답(등락률, 찌라시의 사실 여부)이 있어요. 프로젝터에 띄우기 전에 꼭 접어주세요.</div>
     <div class="fields">
       <div class="field"><label for="initcash">시작 소지금 (원)</label><input id="initcash" type="number" min="0" step="100000" value="${settings.initialCash}"></div>
       ${Object.keys(TIERS).map(k => `<div class="field"><label for="cost-${k}">${TIERS[k].name} 가격</label><input id="cost-${k}" data-cost="${k}" type="number" min="0" step="10000" value="${settings.cost[k]}"></div>`).join('')}
     </div>
-    <h3>종목 (색, 이름, ${START_YEAR}년 시작가)</h3>
-    <div id="stockEditor">${settings.stocks.map((s, i) => `<div class="srow">
+    <h3>종목 (색, 이름, 뉴스 분야, ${START_YEAR}년 시작가)</h3>
+    <div id="stockEditor">${S.map((s, i) => `<div class="srow">
       <input type="color" data-k="color" data-i="${i}" value="${esc(s.color)}" aria-label="${esc(s.name)} 색">
       <input type="text" data-k="name" data-i="${i}" maxlength="10" value="${esc(s.name)}" aria-label="종목 이름">
+      <select data-k="sector" data-i="${i}" aria-label="뉴스 분야">${Object.keys(SECTORS).map(k => `<option value="${k}" ${s.sector === k ? 'selected' : ''}>${SECTORS[k]}</option>`).join('')}</select>
       <input type="number" data-k="price" data-i="${i}" min="10" step="10" value="${s.price}" aria-label="시작가">
     </div>`).join('')}</div>
-    <h3>연도별 등락률 (%)</h3>
-    <div class="muted" style="font-size:13.5px;margin-bottom:8px">처음엔 무작위로 채워져 있어요. 5는 5% 상승, -3.5는 3.5% 하락이고, 그해 장을 마감할 때 적용돼요.</div>
+    <h3>연도별 사건과 기본 등락률 (%)</h3>
+    <div class="muted" style="font-size:13.5px;margin-bottom:8px">기본 등락률에 그해 사건과 찌라시(사실일 때 ±${GOSSIP_FX}%)가 더해져서 실제 등락률이 돼요. 처음엔 무작위로 채워져 있어요.</div>
     <div style="overflow-x:auto"><table class="rtable">
-      <thead><tr><th>연도</th>${settings.stocks.map((s, i) => `<th class="r" id="rh${i}" style="color:${esc(s.color)}">${esc(s.name)}</th>`).join('')}</tr></thead>
-      <tbody>${Array.from({length: DAYS - 1}, (_, d) => `<tr><td style="white-space:nowrap">${yearStr(d + 1)}</td>${settings.stocks.map((s, i) => `<td><input type="number" step="0.1" data-rate data-i="${i}" data-d="${d}" value="${s.rates[d]}"></td>`).join('')}</tr>`).join('')}
-      <tr id="prevrow"></tr></tbody>
+      <thead><tr><th>연도</th><th>사건</th>${S.map((s, i) => `<th class="r" data-h="${i}" style="color:${esc(s.color)}">${esc(s.name)}</th>`).join('')}</tr></thead>
+      <tbody>${Array.from({length: DAYS - 1}, (_, d) => `<tr><td>${yearStr(d + 1)}</td>
+        <td><select data-ev="${d}" aria-label="${yearStr(d + 1)} 사건">${Object.keys(EVENTS).map(k => `<option value="${k}" ${settings.years[d].ev === k ? 'selected' : ''}>${EVENTS[k].name}</option>`).join('')}</select></td>
+        ${S.map((s, i) => `<td><input type="number" step="0.5" data-rate data-i="${i}" data-d="${d}" value="${s.rates[d]}" aria-label="${yearStr(d + 1)} ${esc(s.name)} 기본 등락률"></td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>
-    <div style="margin-top:12px"><button class="line sm" id="rnd">등락률 다시 무작위로 채우기</button></div>
+    <h3>실제 적용 결과</h3>
+    <div style="overflow-x:auto"><table class="rtable" id="actualTable"></table></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="line sm" id="rnd">등락률·사건·찌라시 모두 다시 뽑기</button></div>
   </details>`;
 }
+function drawActual(){
+  const S = settings.stocks, t = $('#actualTable'); if(!t) return;
+  let last = S.map(s => s.price);
+  t.innerHTML = `<thead><tr><th>연도</th><th>사건 대상 · 찌라시</th>${S.map(s => `<th class="r" style="color:${esc(s.color)}">${esc(s.name)}</th>`).join('')}</tr></thead><tbody>
+    ${settings.years.map((y, d) => {
+      const rs = S.map((s, i) => actualRate(s, i, d, settings.years));
+      last = last.map((p, i) => nextPrice(p, rs[i]));
+      const E = EVENTS[y.ev];
+      return `<tr><td>${yearStr(d + 1)}</td>
+        <td class="gt">${E.tfx ? `<b>${esc(E.name)}</b>: ${esc(S[y.target].name)}<br>` : ''}"${esc(gossipText(y, S))}" <button class="tag ${y.gossip.truth ? 'true' : 'fake'}" data-g="${d}" title="눌러서 바꾸기">${y.gossip.truth ? '사실' : '구라'}</button></td>
+        ${rs.map(r => `<td class="r n ${cls(r)}" style="font-weight:700">${pct(r)}</td>`).join('')}</tr>`;
+    }).join('')}
+    <tr><td class="muted">${yearStr(DAYS)} 예상가</td><td></td>${last.map(p => `<td class="r muted n">${fmt(p)}</td>`).join('')}</tr></tbody>`;
+}
 function bindAdmin(){
-  updatePreview();
+  drawActual();
+  const box = $('#adminBox');
   $('#initcash').oninput = e => { settings.initialCash = Math.max(0, +e.target.value || 0); saveSettings(); render(); };
   document.querySelectorAll('[data-cost]').forEach(el => el.oninput = () => { settings.cost[el.dataset.cost] = Math.max(0, Math.round(+el.value) || 0); saveSettings(); });
-  $('#stockEditor').oninput = e => {
-    const t = e.target, i = +t.dataset.i, k = t.dataset.k; if(k == null) return;
-    if(k === 'price') settings.stocks[i].price = Math.max(10, Math.round(+t.value) || 10);
-    else settings.stocks[i][k] = k === 'name' ? (t.value.trim() || `종목${i + 1}`) : t.value;
-    if(k !== 'price'){ const h = $('#rh' + i); h.textContent = settings.stocks[i].name; h.style.color = settings.stocks[i].color; }
-    saveSettings(); updatePreview();
+  box.oninput = e => {
+    const t = e.target, ds = t.dataset;
+    if(ds.k != null){
+      const i = +ds.i, k = ds.k;
+      if(k === 'price') settings.stocks[i].price = Math.max(10, Math.round(+t.value) || 10);
+      else settings.stocks[i][k] = k === 'name' ? (t.value.trim() || `종목${i + 1}`) : t.value;
+      const h = box.querySelector(`[data-h="${i}"]`); h.textContent = settings.stocks[i].name; h.style.color = settings.stocks[i].color;
+    }else if('rate' in ds) settings.stocks[+ds.i].rates[+ds.d] = +t.value || 0;
+    else if(ds.ev != null) settings.years[+ds.ev].ev = t.value;
+    else return;
+    saveSettings(); drawActual();
   };
-  $('.rtable').oninput = e => { const t = e.target; if(!('rate' in t.dataset)) return; settings.stocks[+t.dataset.i].rates[+t.dataset.d] = +t.value || 0; saveSettings(); updatePreview(); };
-  $('#rnd').onclick = () => { settings.stocks.forEach(s => s.rates = randRates()); saveSettings(); $('#app').innerHTML = ''; render(); $('#adm').open = true; };
+  box.onclick = e => {
+    const g = e.target.closest('[data-g]'); if(!g) return;
+    const y = settings.years[+g.dataset.g]; y.gossip.truth = !y.gossip.truth; saveSettings(); drawActual();
+  };
+  $('#rnd').onclick = () => {
+    settings.stocks.forEach(s => s.rates = randRates()); settings.years = Array.from({length: DAYS - 1}, randYear);
+    saveSettings(); box.innerHTML = adminHTML(); bindAdmin(); $('#adm').open = true;
+  };
 }
-function updatePreview(){
-  const row = $('#prevrow'); if(!row) return;
-  row.innerHTML = `<td class="muted" style="white-space:nowrap">${yearStr(DAYS)} 예상가</td>` + settings.stocks.map(s => {
-    let p = s.price; s.rates.forEach(r => p = nextPrice(p, r));
-    return `<td class="r muted n" style="font-size:13.5px">${fmt(p)}</td>`;
-  }).join('');
-}
-function startGame(){
+async function startGame(){
   if(!game.players.length) return;
-  if(!confirm(`${game.players.length}명으로 시작할까요? 시작하면 새 참가자는 들어올 수 없어요.`)) return;
+  if(!await ask('게임을 시작할까요?', `<b>${game.players.length}명</b>이 참가해요. 시작하면 새 참가자는 들어올 수 없어요.<br>사회자 설정이 펼쳐져 있으면 먼저 접어주세요.`, '시작하기')) return;
   const cfg = clone(settings);
-  Object.assign(game, {phase: 'play', day: 1, cfg, prices: [cfg.stocks.map(s => s.price)], reveal: 0});
+  cfg.stocks.forEach((s, i) => s.rates = s.rates.map((_, d) => actualRate(settings.stocks[i], i, d, settings.years))); // 사건·찌라시를 반영한 실제 등락률로 굳힌다
+  Object.assign(game, {phase: 'play', day: 1, cfg, prices: [cfg.stocks.map(s => s.price)], reveal: 0, headline: ''});
   game.players.forEach(p => Object.assign(p, {cash: cfg.initialCash, infoSpent: 0, log: [], clues: [], ready: false, hold: Array.from({length: NSTOCK}, () => ({qty: 0, cost: 0}))}));
   sync();
 }
 
+function yearNewsHTML(){
+  const y = game.cfg.years[game.day - 1]; if(!y) return '';
+  const ev = eventInfo(y, game.cfg.stocks);
+  return `<div class="yearnews">
+    <div><span class="lab">${yearStr(game.day)} 올해의 사건</span><h3>${esc(ev.name)}</h3><p>${esc(ev.desc)}</p></div>
+    <div class="gossip"><span class="lab">이번 해 찌라시</span><q>${esc(gossipText(y, game.cfg.stocks))}</q><p>사실인지 구라인지는 장이 끝나야 밝혀져요.</p></div>
+  </div>`;
+}
 function renderPlay(){
   const d = game.day, cur = curPrices(), prev = d > 1 ? game.prices[d - 2] : null, last = d === DAYS;
   const ready = game.players.filter(p => p.ready).length, n = game.players.length;
   $('#app').innerHTML = `<div class="wrap">
     ${masthead(`${yearStr(d)} 장이 열렸어요. 폰에서 정보를 사고 거래하세요.`)}
+    ${yearNewsHTML()}
     ${board(game.cfg.stocks, cur, cur.map((p, i) => prev ? (p / prev[i] - 1) * 100 : null), '시작가')}
     <div class="play">
       <section class="sheet">
@@ -678,39 +833,51 @@ function renderPlay(){
         <div class="head"><h2>참가자</h2><span class="muted">${n}명 중 ${ready}명 거래 끝</span></div>
         <ul class="roster">${game.players.map(p => `<li><span><i class="dot ${conns.has(p.pid) ? 'on' : ''}" title="${conns.has(p.pid) ? '접속 중' : '연결 끊김'}"></i>${esc(p.name)}</span>${p.ready ? '<span class="badge">거래 끝</span>' : '<span class="badge off">거래 중</span>'}</li>`).join('')}</ul>
         <div class="closebox">
-          <p>${last ? '마지막 해예요. 정보는 더 없고, 남은 거래를 마치면 최종 정산으로 넘어가요.' : '모두 거래를 마쳤으면 장을 마감하세요. 마감하면 올해 등락률이 공개돼요.'}</p>
+          <p>${last ? '마지막 해예요. 사건도 정보도 없고, 남은 거래를 마치면 최종 정산으로 넘어가요.' : '모두 거래를 마쳤으면 장을 마감하세요. 마감하면 올해 등락률과 찌라시의 정체가 공개돼요.'}</p>
           <button class="big" onclick="nextDay()">${last ? '마지막 장 마감하기' : `${yearStr(d)} 장 마감하기`}</button>
         </div>
       </aside>
     </div>
   </div>`;
 }
-function nextDay(){
+async function nextDay(){
   const d = game.day, notReady = game.players.filter(p => !p.ready).length;
-  const warn = notReady ? `\n아직 거래 중인 사람이 ${notReady}명 있어요.` : '';
+  const warn = notReady ? `<br><b>아직 거래 중인 사람이 ${notReady}명 있어요.</b>` : '';
   if(d < DAYS){
-    if(!confirm(`${yearStr(d)} 장을 마감할까요? 마감하면 올해 등락률이 공개되고, 이 가격으로는 더 거래할 수 없어요.${warn}`)) return;
-    const cur = curPrices();
-    game.prices.push(game.cfg.stocks.map((s, i) => nextPrice(cur[i], s.rates[d - 1])));
+    if(!await ask(`${yearStr(d)} 장을 마감할까요?`, `마감하면 올해 등락률과 찌라시의 정체가 공개되고, 이 가격으로는 더 거래할 수 없어요.${warn}`, '장 마감하기')) return;
+    if(game.phase !== 'play' || game.day !== d) return;
+    const cur = curPrices(), rates = game.cfg.stocks.map(s => s.rates[d - 1]);
+    game.prices.push(game.cfg.stocks.map((s, i) => nextPrice(cur[i], rates[i])));
+    const k = rates.reduce((b, r, i) => Math.abs(r) > Math.abs(rates[b]) ? i : b, 0);
+    // 가장 크게 움직인 회사가 사건·찌라시의 주인공이면 그 이야기로 헤드라인을 단다
+    const y = game.cfg.years[d - 1], E = EVENTS[y.ev], nm = game.cfg.stocks[k].name, up = rates[k] > 0;
+    game.headline = E.tfx && y.target === k ? `${nm}, ${E.name} ${up ? '효과로 날았다' : '직격탄'}`
+      : y.gossip.truth && y.gossip.target === k ? `${nm}, 찌라시가 사실로 ${up ? '대박' : '쪽박'}`
+      : newsLine(k, band(rates[k]));
     game.phase = 'mid';
   }else{
-    if(!confirm(`${yearStr(DAYS)} 장을 마감하고 최종 결과로 넘어갈까요?${warn}`)) return;
+    if(!await ask(`${yearStr(DAYS)} 장을 마감할까요?`, `최종 결과 화면으로 넘어가요.${warn}`, '마지막 장 마감하기')) return;
+    if(game.phase !== 'play') return;
     game.phase = 'final';
   }
   sync();
 }
 function renderMidpoint(){
-  const d = game.day, S = game.cfg.stocks, prev = game.prices[d - 1], cur = game.prices[d];
+  const d = game.day, S = game.cfg.stocks, prev = game.prices[d - 1], cur = game.prices[d], y = game.cfg.years[d - 1];
   const rates = S.map(s => s.rates[d - 1]);
-  const k = rates.reduce((b, r, i) => Math.abs(r) > Math.abs(rates[b]) ? i : b, 0), r = rates[k];
-  const verb = r >= 10 ? '폭등했다' : r > 0 ? '올랐다' : r <= -10 ? '폭락했다' : r < 0 ? '떨어졌다' : '제자리에 머물렀다';
+  const k = rates.reduce((b, r, i) => Math.abs(r) > Math.abs(rates[b]) ? i : b, 0);
   const sorted = game.players.map(p => ({p, tot: p.cash + holdValue(p.hold, cur)})).sort((a, b) => b.tot - a.tot), c0 = game.cfg.initialCash;
   $('#app').innerHTML = `<div class="wrap">
     ${masthead(`${yearStr(d)} 결산`)}
     <section class="sheet extra">
       <div class="bigseal" aria-hidden="true">마감</div>
-      <div class="when">${yearStr(d)} 올해의 뉴스</div>
-      <h2>${esc(josa(S[k].name, '이', '가'))} ${pct(r)} ${verb}</h2>
+      <div class="when">${yearStr(d)} 올해의 뉴스 · ${esc(eventInfo(y, S).name)}의 해</div>
+      <h2>${esc(game.headline || S[k].name)}</h2>
+      <p class="sub ${cls(rates[k])}">${esc(S[k].name)} 올해 ${pct(rates[k])}</p>
+    </section>
+    <section class="sheet factrow">
+      <div><span class="lab">찌라시 팩트체크</span><q>${esc(gossipText(y, S))}</q></div>
+      ${verdictHTML(y.gossip.truth)}
     </section>
     ${board(S, cur, cur.map((p, i) => (p / prev[i] - 1) * 100))}
     <section class="sheet">
@@ -722,7 +889,7 @@ function renderMidpoint(){
     <div class="startbar"><button class="big" onclick="goNextYear()">${yearStr(d + 1)} 장 열기</button></div>
   </div>`;
 }
-function goNextYear(){ game.day++; game.phase = 'play'; game.players.forEach(p => p.ready = false); sync(); }
+function goNextYear(){ if(game.phase !== 'mid') return; game.day++; game.phase = 'play'; game.players.forEach(p => p.ready = false); sync(); }
 function renderFinal(){
   const S = game.cfg.stocks, first = game.prices[0], last = game.prices[DAYS - 1];
   $('#app').innerHTML = `<div class="wrap">
@@ -737,8 +904,9 @@ function renderFinal(){
     <div class="startbar"><button class="big" onclick="goSettle()">모두 팔고 순위 정산하기</button></div>
   </div>`;
 }
-function goSettle(){
-  if(!confirm(`모든 보유 주식을 ${yearStr(DAYS)} 종가로 팔고 순위를 계산할까요?`)) return;
+async function goSettle(){
+  if(!await ask('모두 팔고 정산할까요?', `보유 주식을 ${yearStr(DAYS)} 종가로 모두 팔고 순위를 계산해요.`, '정산하기')) return;
+  if(game.phase !== 'final') return;
   const last = game.prices[DAYS - 1];
   game.players.forEach(p => {
     p.sold = []; let proceeds = 0;
@@ -790,9 +958,9 @@ function renderResult(){
 }
 function revealNext(){ game.reveal = Math.min(game.players.length, (game.reveal || 0) + 1); sync(); }
 function revealAll(){ game.reveal = game.players.length; sync(); }
-function newGame(){
-  if(!confirm('같은 참가자로 새 게임을 준비할까요? 등락률도 새로 무작위로 정해져요.')) return;
-  settings.stocks.forEach(s => s.rates = randRates()); saveSettings();
+async function newGame(){
+  if(!await ask('같은 참가자로 새 게임을 할까요?', '등락률, 사건, 찌라시도 새로 무작위로 정해져요.', '새 게임')) return;
+  settings.stocks.forEach(s => s.rates = randRates()); settings.years = Array.from({length: DAYS - 1}, randYear); saveSettings();
   game = {code: game.code, phase: 'lobby', players: game.players.map(p => ({pid: p.pid, name: p.name}))};
   $('#app').innerHTML = ''; sync();
 }
@@ -800,7 +968,7 @@ function newGame(){
 /* ===================== 참가자 ===================== */
 const P = {code: '', name: '', pid: '', state: 'connecting', stopped: false, attempt: 0, retry: null, conn: null, peer: null};
 let st = null;
-const pui = {tab: 'trade', qty: {}, msg: '', ok: true, fresh: null, freshNext: false};
+const pui = {tab: 'trade', qty: {}, fresh: null};
 
 function playerBoot(code){
   role = 'player';
@@ -842,11 +1010,10 @@ function connect(){
 }
 function psend(o){
   if(P.conn && P.conn.open && P.state === 'online'){ P.conn.send(o); return true; }
-  pflash('연결이 끊겨 있어요. 다시 연결되면 한 번 더 눌러주세요.', false); return false;
+  notice('연결이 끊겨 있어요', '다시 연결되면 한 번 더 눌러주세요.', 'bad'); return false;
 }
-function pflash(text, ok){ pui.msg = text; pui.ok = ok; renderPlayer(); }
-function leave(){
-  if(!confirm('방에서 나갈까요? 같은 이름으로 다시 들어오면 이어서 할 수 있어요.')) return;
+async function leave(){
+  if(!await ask('방에서 나갈까요?', '같은 이름으로 다시 들어오면 이어서 할 수 있어요.', '나가기')) return;
   P.stopped = true; P.attempt++; clearTimeout(P.retry);
   if(P.peer) try{ P.peer.destroy(); }catch(e){}
   st = null; renderLanding(P.code);
@@ -854,20 +1021,37 @@ function leave(){
 function onHostMsg(d){
   if(!d || typeof d !== 'object') return;
   if(d.t === 'state'){
-    st = d;
-    if(pui.freshNext && st.me){ pui.fresh = st.me.clues.length - 1; pui.freshNext = false; }
+    const prev = st; st = d;
     renderPlayer();
+    if(prev) phaseNotice(prev, d);
   }else if(d.t === 'msg'){
-    pui.msg = String(d.text || ''); pui.ok = !!d.ok;
-    if(d.ok && d.kind === 'info'){ pui.tab = 'note'; pui.freshNext = true; }
-    if(d.ok && d.kind === 'trade') pui.qty = {};
-    renderPlayer();
+    if(!d.ok) notice('할 수 없어요', esc(d.text || ''), 'bad');
+    else if(d.kind === 'trade'){ pui.qty = {}; renderPlayer(); notice(esc(d.title), `${esc(d.text)}<br>남은 현금 <b>${won(d.cash)}</b>`); }
+    else if(d.kind === 'info' && d.clue) popup({title: '새 단서를 얻었어요', html: clueCard(d.clue, 'fresh') + `<p style="margin:12px 0 0">남은 현금 <b>${won(d.cash)}</b></p>`, ok: '수첩에 넣기'})
+      .then(() => { pui.tab = 'note'; pui.fresh = st && st.me ? st.me.clues.length - 1 : null; renderPlayer(); });
   }else if(d.t === 'err' || d.t === 'closed'){
     P.stopped = true; P.attempt++; clearTimeout(P.retry);
     if(P.peer) try{ P.peer.destroy(); }catch(e){}
     st = null;
     if(d.t === 'closed') dropKey('emk-join');
     renderLanding(P.code, d.t === 'closed' ? '사회자가 방을 닫았어요.' : String(d.text || '들어갈 수 없어요.'));
+  }
+}
+// 화면이 바뀔 때마다 무슨 일이 생겼는지 팝업으로 알려준다
+function phaseNotice(prev, d){
+  const notice = (title, html) => popup({title, html, group: 'phase'});
+  if(d.phase === 'play' && (prev.phase !== 'play' || prev.day !== d.day)){
+    pui.tab = 'trade'; renderPlayer();
+    if(d.year) notice(prev.phase === 'lobby' ? '게임 시작!' : `${yearStr(d.day)} 장 열림`, `<p style="margin:0">${yearStr(d.day)} 장이 열렸어요. 올해 소식부터 확인하세요.</p>` + yearBox(d.year));
+    else notice(`${yearStr(d.day)}, 마지막 해예요`, '사건도 정보도 없어요. 남은 거래만 마치면 돼요.');
+  }else if(d.phase === 'mid' && prev.phase !== 'mid'){
+    notice(`${yearStr(d.day)} 장 마감`, `<div class="box"><span class="lab">찌라시 팩트체크</span><q>${esc(d.fact.gossip)}</q></div>${verdictHTML(d.fact.truth)}<p style="margin:8px 0 0">지금 내 순위는 <b>${d.rank}위</b>예요. 실제 등락률은 화면에서 확인하세요.</p>`);
+  }else if(d.phase === 'final' && prev.phase !== 'final'){
+    notice('모든 장이 끝났어요', '큰 화면에서 정산을 기다려주세요.');
+  }else if(d.phase === 'result' && d.done && !prev.done){
+    notice('순위 발표 끝', `<div class="big-n">${d.rank}위</div>${d.n}명 중이에요. 최종 자산 <b>${won(d.final)}</b>`);
+  }else if(d.phase === 'lobby' && prev.phase !== 'lobby'){
+    notice('새 게임을 준비하고 있어요', '사회자가 시작하면 바로 넘어가요.');
   }
 }
 
@@ -883,7 +1067,7 @@ function pBanner(){
 function renderPlayer(){
   if(role !== 'player' || P.stopped) return;
   const a = $('#app');
-  const top = (when) => `<div class="phead"><div><div class="when">${when}</div><h1>${esc(P.name)}</h1></div><button class="text" onclick="leave()">나가기</button></div>${pBanner()}`;
+  const top = when => `<div class="phead"><div><div class="when">${when}</div><h1>${esc(P.name)}</h1></div><button class="text" onclick="leave()">나가기</button></div>${pBanner()}`;
   if(!st){
     a.innerHTML = `<div class="phone">${top('방 코드 ' + esc(P.code))}<section class="sheet card-c"><h2>잠시만요</h2><p class="muted">사회자 화면과 연결되면 바로 시작돼요.</p></section></div>`;
     return;
@@ -895,14 +1079,14 @@ function renderPlayer(){
       <p style="margin:0;font-weight:600">${st.players.map(esc).join(', ')}</p></section></div>`;
     return;
   }
-  const d = st.day, S = st.stocks, me = st.me;
+  const d = st.day, S = st.stocks;
   if(st.phase === 'play') return renderPlayerPlay();
   if(st.phase === 'mid'){
     a.innerHTML = `<div class="phone">${top(`${yearStr(d)} 결산`)}
-      <section class="sheet card-c"><div class="muted" style="font-weight:800">지금 내 순위</div><div class="myrank">${st.rank}위</div><p class="muted" style="font-weight:700;margin:10px 0 0">${st.n}명 중 · 총자산 ${won(st.total)}</p></section>
+      <section class="sheet card-c"><div class="muted" style="font-weight:800">지금 내 순위</div><div class="myrank">${st.rank}위</div><p class="muted" style="font-weight:700;margin:10px 0 0">${st.n}명 중, 총자산 ${won(st.total)}</p></section>
       <section class="sheet" style="margin-top:14px"><div class="head"><h2>${yearStr(d)} 실제 등락률</h2></div>
       <ul class="rates">${S.map((s, i) => `<li><span style="display:inline-flex;align-items:center;gap:8px"><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}</span><span class="${cls(st.yearRates[i])}">${pct(st.yearRates[i])}</span></li>`).join('')}</ul>
-      <p class="note-line">내 수첩의 단서와 맞춰보세요. 사회자가 다음 해 장을 열면 자동으로 넘어가요.</p></section></div>`;
+      <p class="note-line">찌라시 "${esc(st.fact.gossip)}"는 <b>${st.fact.truth ? '사실' : '구라'}</b>였어요. 내 수첩의 단서와 맞춰보세요. 사회자가 다음 해 장을 열면 자동으로 넘어가요.</p></section></div>`;
     return;
   }
   if(st.phase === 'final'){
@@ -911,7 +1095,7 @@ function renderPlayer(){
   }
   if(st.phase === 'result'){
     a.innerHTML = `<div class="phone">${top('최종 결과')}${st.done
-      ? `<section class="sheet card-c"><div class="muted" style="font-weight:800">최종 순위</div><div class="myrank">${st.rank}위</div><p style="font-weight:800;margin:12px 0 2px" class="${cls(st.profit)}">${sgnWon(st.profit)} (${pct(st.rate, 2)})</p><p class="muted" style="margin:0">최종 자산 ${won(st.final)} · ${st.n}명 중</p></section>`
+      ? `<section class="sheet card-c"><div class="muted" style="font-weight:800">최종 순위</div><div class="myrank">${st.rank}위</div><p style="font-weight:800;margin:12px 0 2px" class="${cls(st.profit)}">${sgnWon(st.profit)} (${pct(st.rate, 2)})</p><p class="muted" style="margin:0">최종 자산 ${won(st.final)}, ${st.n}명 중</p></section>`
       : `<section class="sheet card-c"><h2>순위 발표 중</h2><p class="muted">큰 화면을 봐주세요. 발표가 끝나면 여기에도 내 순위가 나와요.</p></section>`}</div>`;
   }
 }
@@ -933,18 +1117,15 @@ function renderPlayerPlay(){
       ? `<div class="empty">마지막 해라 더 살 정보가 없어요. 이제 남은 건 거래뿐이에요.</div>`
       : `<div class="tiers">${Object.keys(TIERS).map(k => {
           const t = TIERS[k], c = st.cost[k], poor = c > me.cash;
-          const action = k === 'rumor'
-            ? `<div class="picks"><button onclick="pInfo('rumor')" ${poor ? 'disabled' : ''}>소문 듣기</button></div>`
-            : `<div class="picks">${S.map((s, i) => `<button onclick="pInfo('${k}',${i})" ${poor ? 'disabled' : ''}><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}</button>`).join('')}</div>`;
-          return `<div class="tier"><div class="tier-top"><h3>${t.name}</h3><span class="cost">${manwon(c)}</span></div><p>${t.desc}</p>${action}</div>`;
-        }).join('')}</div><div class="note-line">정보값은 바로 현금에서 빠지고 되돌릴 수 없어요. 단서는 ${yearStr(d)} 등락률에 대한 거예요.</div>`;
+          return `<div class="tier"><div class="tier-top"><h3>${t.name}</h3><span class="cost">${manwon(c)}</span></div><p>${t.desc}</p>
+            <div class="picks">${S.map((s, i) => `<button onclick="pInfo('${k}',${i})" ${poor ? 'disabled' : ''}><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}</button>`).join('')}</div></div>`;
+        }).join('')}</div><div class="note-line">정보값은 바로 현금에서 빠지고 되돌릴 수 없어요. 단서는 ${yearStr(d)}에 대한 거예요.</div>`;
   }else{
     const byYear = {};
     me.clues.forEach((c, idx) => (byYear[c.day] = byYear[c.day] || []).push({...c, idx}));
     const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
     body = (years.length ? years.map(y => `<div class="yearhead">${yearStr(y)} 단서${y === d ? ' (올해)' : ' (지난 해)'}</div>
-      <ul class="clues">${byYear[y].slice().reverse().map(c => `<li class="clue ${y < d ? 'old' : ''} ${c.idx === pui.fresh ? 'fresh' : ''}">
-        <div class="meta">${esc((TIERS[c.tier] || {}).name || '')}</div><div class="txt">${esc(c.text)}</div><span class="seal" aria-hidden="true">${esc((TIERS[c.tier] || {}).seal || '')}</span></li>`).join('')}</ul>`).join('')
+      <ul class="clues">${byYear[y].slice().reverse().map(c => `<li>${clueCard(c, `${y < d ? 'old' : ''} ${c.idx === pui.fresh ? 'fresh' : ''}`)}</li>`).join('')}</ul>`).join('')
       : `<div class="empty">아직 모은 단서가 없어요. 정보 탭에서 첫 단서를 사보세요.</div>`) +
       (me.log.length ? `<div class="yearhead">거래 기록</div><table style="font-size:14px"><tbody>${[...me.log].reverse().map(l => `<tr>
         <td class="muted" style="white-space:nowrap">${yearStr(l.day)}</td>
@@ -955,26 +1136,32 @@ function renderPlayerPlay(){
     <div class="phead"><div><div class="when">${yearStr(d)} 장</div><h1>${esc(P.name)}</h1></div><button class="text" onclick="leave()">나가기</button></div>
     ${pBanner()}
     <div class="wallet"><div><span>현금</span><b>${won(me.cash)}</b></div><div><span>주식</span><b>${won(hv)}</b></div><div><span>총자산</span><b>${won(me.cash + hv)}</b></div></div>
+    ${st.year ? `<button class="pnews" onclick="showYear()"><div><span class="lab">사건</span>${esc(st.year.event.name)}</div><div><span class="lab">찌라시</span>“${esc(st.year.gossip)}”</div></button>` : ''}
     <div class="tabs" role="tablist">
       <button class="tab ${pui.tab === 'trade' ? 'on' : ''}" onclick="pTab('trade')">거래</button>
       <button class="tab ${pui.tab === 'info' ? 'on' : ''}" onclick="pTab('info')">정보</button>
       <button class="tab ${pui.tab === 'note' ? 'on' : ''}" onclick="pTab('note')">수첩${nowClues ? ` ${nowClues}` : ''}</button>
     </div>
-    ${pui.msg ? `<div class="flash ${pui.ok ? '' : 'bad'}">${esc(pui.msg)}</div>` : ''}
     ${body}
   </div>
-  <div class="readybar"><button class="${me.ready ? 'line' : ''} big" onclick="psend({t:'ready',v:${!me.ready}})">${me.ready ? '거래 끝냄 (눌러서 취소)' : `${yearStr(d)} 거래 끝냈어요`}</button></div>`;
+  <div class="readybar"><button class="${me.ready ? 'line' : ''} big" onclick="pReady()">${me.ready ? '거래 끝냄 (눌러서 취소)' : `${yearStr(d)} 거래 끝냈어요`}</button></div>`;
 }
-function pTab(t){ pui.tab = t; pui.msg = ''; pui.fresh = null; renderPlayer(); }
-function pTrade(type, i){
-  const q = Math.floor(pui.qty[i] || 0);
-  if(!(q > 0)) return pflash('수량을 1주 이상 입력해주세요.', false);
+function pTab(t){ pui.tab = t; pui.fresh = null; renderPlayer(); }
+function showYear(){ if(st && st.year) notice(`${yearStr(st.day)} 소식`, yearBox(st.year)); }
+async function pTrade(type, i){
+  const q = Math.floor(pui.qty[i] || 0), s = st.stocks[i], price = st.prices[st.day - 1][i], word = type === 'buy' ? '매수' : '매도';
+  if(!(q > 0)) return notice('수량을 입력해주세요', `${esc(s.name)} 칸에 몇 주를 ${type === 'buy' ? '살지' : '팔지'} 적어주세요.`, 'bad');
+  if(!await ask(`${esc(s.name)} ${fmt(q)}주 ${word}`, `1주 ${won(price)} × ${fmt(q)}주<div class="big-n">${won(price * q)}</div>`, `${word}하기`)) return;
   psend({t: 'trade', type, i, q});
 }
-function pInfo(tier, i){
-  const what = i != null ? `${st.stocks[i].name} ${TIERS[tier].name}` : TIERS[tier].name;
-  if(!confirm(`${josa(what, '을', '를')} ${manwon(st.cost[tier])}에 살까요?`)) return;
-  psend({t: 'info', tier, i: i == null ? null : i});
+async function pInfo(tier, i){
+  const what = `${st.stocks[i].name} ${TIERS[tier].name}`, c = st.cost[tier];
+  if(!await ask(`${esc(josa(what, '을', '를'))} 살까요?`, `<div class="big-n">${manwon(c)}</div>현금에서 바로 빠지고 되돌릴 수 없어요.`, '사기')) return;
+  psend({t: 'info', tier, i});
+}
+function pReady(){
+  const v = !st.me.ready;
+  if(psend({t: 'ready', v})) notice(v ? '거래 끝으로 표시했어요' : '다시 거래 중이에요', v ? '사회자가 장을 마감할 때까지 기다려주세요. 마감 전에는 더 거래해도 돼요.' : '거래를 마치면 다시 눌러주세요.');
 }
 
 boot();
