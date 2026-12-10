@@ -201,6 +201,9 @@ details.admin[open] summary{margin-bottom:12px}
 .st .sub{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2);font-weight:600}
 .st .act{display:flex;gap:8px;align-items:center;margin-top:10px}
 .st .act input{flex:1;width:0}
+.st .pl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink2);font-weight:600;margin-top:2px}
+.st .pl b{font-weight:800}
+.quick .amt{margin-left:auto;align-self:center;font-size:13.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
 .readybar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--sheet);border-top:1px solid var(--line);z-index:5}
 .readybar button{width:100%;max-width:528px;margin:0 auto;display:block}
 .card-c{text-align:center;padding:34px 22px}
@@ -221,6 +224,7 @@ details.admin[open] summary{margin-bottom:12px}
 .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .picks button{background:var(--sheet);color:var(--ink);border-color:var(--line);font-size:14px;padding:7px 12px;display:inline-flex;gap:7px;align-items:center}
 .picks button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.picks .cnt{font-size:12px;font-weight:800;background:var(--hl);color:var(--ink);border-radius:999px;padding:0 7px;line-height:18px}
 
 /* 수첩: 인장 찍힌 단서 */
 .clues{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
@@ -251,6 +255,8 @@ details.admin[open] summary{margin-bottom:12px}
 .clue.fresh .seal{animation:press .5s cubic-bezier(.2,1.6,.4,1) .15s both}
 @keyframes press{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.85}}
 .yearhead{font-weight:800;color:var(--ink2);margin:18px 0 8px;font-size:14px}
+.cstock{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:14px 0 6px}
+.cstock+.clues{margin-bottom:6px}
 .rates{list-style:none;margin:14px 0 0;padding:0}
 .rates li{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid var(--line2);font-weight:700}
 
@@ -271,14 +277,24 @@ details.admin[open] summary{margin-bottom:12px}
 .pbtns{display:flex;gap:8px;margin-top:20px}
 .pbtns button{flex:1}
 @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+/* 잠깐 떴다 사라지는 알림 */
+#toasts{position:fixed;left:0;right:0;top:calc(10px + env(safe-area-inset-top));z-index:90;display:grid;justify-items:center;gap:6px;padding:0 14px;pointer-events:none}
+.toast{width:100%;max-width:420px;background:var(--ink);color:var(--sheet);border-radius:12px;padding:11px 16px;box-shadow:0 10px 30px rgba(20,35,63,.3);animation:drop .2s ease-out;transition:opacity .3s,transform .3s}
+.toast b{display:block;font-size:16px}
+.toast span{display:block;color:#c9d3e6;font-size:14px;margin-top:1px}
+.toast.out{opacity:0;transform:translateY(-8px)}
+@keyframes drop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="pop"></div>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<div id="toasts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>window.Peer || document.write('<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"><\/script>');</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>window.qrcode || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"><\/script>');</script>
 <script>
 /* ===================== 유틸 ===================== */
 const $ = s => document.querySelector(s);
@@ -327,13 +343,22 @@ function nextPop(){
     <div class="pbtns">${o.cancel ? `<button class="line" data-v="0">${o.cancel}</button>` : ''}<button data-v="1">${o.ok || '확인'}</button></div>
   </div>`;
   const done = v => { document.removeEventListener('keydown', key); o.res(v); nextPop(); };
-  const key = e => { if(e.key === 'Escape') done(!o.cancel); };
-  el.onclick = e => { const b = e.target.closest('[data-v]'); if(b) done(b.dataset.v === '1'); else if(e.target === el) done(!o.cancel); };
+  const dismiss = 'dismiss' in o ? o.dismiss : !o.cancel;
+  const key = e => { if(e.key === 'Escape') done(dismiss); };
+  el.onclick = e => { const b = e.target.closest('[data-v]'); if(b) done(b.dataset.v === '1'); else if(e.target === el) done(dismiss); };
   document.addEventListener('keydown', key);
   el.querySelector('[data-v="1"]').focus();
 }
 const ask = (title, html, ok = '확인', cancel = '취소') => popup({title, html, ok, cancel});
 const notice = (title, html = '', tone = '') => popup({title, html, tone});
+// 확인 버튼 없이 2초 떴다 사라지는 알림. 거래 완료처럼 자주 생기는 일에 쓴다
+function toast(title, html = ''){
+  const el = document.createElement('div');
+  el.className = 'toast'; el.innerHTML = `<b>${title}</b>${html ? `<span>${html}</span>` : ''}`;
+  $('#toasts').append(el);
+  setTimeout(() => el.classList.add('out'), 2000);
+  setTimeout(() => el.remove(), 2400);
+}
 
 /* ===================== 게임 데이터 ===================== */
 const TIERS = {
@@ -535,14 +560,27 @@ function makeClue(tier, i){
 }
 
 /* ===================== 사회자 ===================== */
-let peer = null, settings = null, game = null, netState = 'connecting';
+let peer = null, settings = null, game = null, netState = 'connecting', hostRetry = 0;
 const conns = new Map(), lastSent = new Map();
+// 폰이 4초마다 신호를 보낸다. 15초 넘게 조용하면 조용히 끊긴 연결로 본다
+const alive = c => !!c && c.open && Date.now() - (c.seen || 0) < 15000;
 const NET = {connecting:['서버에 연결 중', ''], online:['방 열림', 'ok'], reconnecting:['다시 연결 중', 'bad'], taken:['방 코드를 여는 중', 'bad'], offline:['연결 안 됨', 'bad']};
 const saveGame = () => saveJSON('emk-game', game);
 const saveSettings = () => saveJSON('emk-settings', settings);
 const curPrices = () => game.prices[game.day - 1];
 
+// 같은 브라우저에서 사회자 화면을 또 열면 마지막에 연 탭만 방을 맡는다 (두 탭이 방 하나를 두고 다투지 않게)
+const hostBus = 'BroadcastChannel' in window ? new BroadcastChannel('emk-host') : null;
+if(hostBus) hostBus.onmessage = e => {
+  if(!e.data || e.data.t !== 'takeover' || role !== 'host' || !game || e.data.code !== game.code) return;
+  role = null; clearTimeout(hostRetry);
+  const pr = peer; peer = null; if(pr) pr.destroy();
+  conns.clear(); lastSent.clear();
+  $('#app').innerHTML = `<div class="phone" style="padding-top:36px"><section class="sheet card-c"><h2>다른 탭에서 방을 열었어요</h2>
+    <p class="muted">게임은 새로 연 탭에서 그대로 이어져요. 이 탭은 닫아도 돼요.</p><button class="line" onclick="location.reload()">이 탭에서 다시 열기</button></section></div>`;
+};
 function hostBoot(code){
+  if(hostBus) hostBus.postMessage({t: 'takeover', code});
   role = 'host';
   saveJSON('emk-host', {code});
   history.replaceState(null, '', location.pathname);
@@ -555,22 +593,34 @@ function hostBoot(code){
   render();
 }
 function openHostPeer(){
+  clearTimeout(hostRetry);
   if(!window.Peer){ setNet('offline'); return; }
   setNet('connecting');
   const pr = peer = new Peer(hostId(game.code), {debug: 0});
   pr.on('open', () => { if(pr === peer) setNet('online'); });
   pr.on('connection', c => {
+    c.seen = Date.now();
     c.on('data', d => onPlayerMsg(c, d));
-    c.on('close', () => { if(c.pid && conns.get(c.pid) === c){ conns.delete(c.pid); lastSent.delete(c.pid); render(); } });
+    c.on('close', () => { if(c.pid && conns.get(c.pid) === c){ conns.delete(c.pid); lastSent.delete(c.pid); renderRoster(); } });
   });
-  pr.on('disconnected', () => { if(pr !== peer || pr.destroyed) return; setNet('reconnecting'); setTimeout(() => { if(pr === peer && !pr.destroyed && pr.disconnected) pr.reconnect(); }, 2000); });
+  pr.on('disconnected', () => { if(pr !== peer || pr.destroyed) return; setNet('reconnecting'); setTimeout(() => { if(pr === peer && !pr.destroyed && pr.disconnected) try{ pr.reconnect(); }catch(e){} }, 2000); });
+  // 서버 연결이 아예 망가지면(처음 연결 실패 등) 피어가 없어진다. 그때는 새로 만든다
+  pr.on('close', () => { if(pr !== peer || netState === 'offline') return; clearTimeout(hostRetry); hostRetry = setTimeout(() => { if(role === 'host' && game && pr === peer) openHostPeer(); }, netState === 'taken' ? 4000 : 3000); });
   pr.on('error', e => {
     if(pr !== peer) return;
-    if(e.type === 'unavailable-id'){ setNet('taken'); pr.destroy(); setTimeout(() => { if(role === 'host' && pr === peer) openHostPeer(); }, 4000); }
+    if(e.type === 'unavailable-id'){ setNet('taken'); pr.destroy(); }
     else if(e.type === 'browser-incompatible') setNet('offline');
     else if(!pr.open) setNet('reconnecting');
   });
 }
+// 접속 표시(초록 점)는 대기실과 장중 화면에만 있다. 다른 화면은 다시 그리면 도장 애니메이션이 또 나와서 건드리지 않는다
+const renderRoster = () => { if(role === 'host' && game && (game.phase === 'lobby' || game.phase === 'play')) render(); };
+let onSig = '';
+setInterval(() => {
+  if(role !== 'host' || !game) return;
+  const sig = game.players.map(p => alive(conns.get(p.pid)) ? 1 : 0).join('');
+  if(sig !== onSig){ onSig = sig; renderRoster(); }
+}, 3000);
 const netHTML = () => `<span class="status ${NET[netState][1]}" id="netst"><i></i>${NET[netState][0]}${netState === 'taken' ? ` <button class="text" onclick="changeCode()">새 코드로 열기</button>` : ''}</span>`;
 function setNet(s){ netState = s; const el = $('#netst'); if(el) el.outerHTML = netHTML(); }
 async function changeCode(){
@@ -588,8 +638,9 @@ async function closeRoom(){
 /* 사회자 → 참가자 동기화: 바뀐 사람에게만 보낸다 (폰에서 입력 중인 칸이 지워지지 않게) */
 let syncT = 0;
 function sync(){
-  // 저장과 큰 화면 다시 그리기는 몰아서 한 번만 (거래가 몰려도 사회자 브라우저가 버벅이지 않게). 전송은 바로.
-  clearTimeout(syncT); syncT = setTimeout(() => { if(game && role === 'host'){ saveGame(); render(); } }, 120);
+  saveGame();
+  // 큰 화면 다시 그리기는 몰아서 한 번만 (거래가 몰려도 사회자 브라우저가 버벅이지 않게). 전송은 바로.
+  clearTimeout(syncT); syncT = setTimeout(() => { if(game && role === 'host') render(); }, 120);
   game.players.forEach(p => {
     const c = conns.get(p.pid); if(!c || !c.open) return;
     const v = viewFor(p), s = JSON.stringify(v);
@@ -620,6 +671,7 @@ function reply(c, r){ try{ c.send({t: 'msg', ...r}); }catch(e){} }
 
 function onPlayerMsg(c, d){
   if(!d || typeof d !== 'object') return;
+  c.seen = Date.now();
   if(d.t === 'ping'){ try{ c.send({t: 'pong'}); }catch(e){} return; }
   if(d.t === 'join') return onJoin(c, d);
   const p = game.players.find(x => x.pid === c.pid);
@@ -628,6 +680,11 @@ function onPlayerMsg(c, d){
   else if(d.t === 'info') reply(c, doInfo(p, d.tier, d.i));
   else if(d.t === 'ready' && game.phase === 'play') p.ready = !!d.v;
   sync();
+}
+// 같은 사람이 다른 창·기기로 다시 들어오면 예전 창은 멈춰 세운다 (두 창이 서로 끊으며 끝없이 재접속하지 않게)
+function bump(oc){
+  try{ oc.send({t: 'err', text: '다른 창이나 기기에서 같은 이름으로 들어왔어요. 이 창에서 계속하려면 다시 들어오세요.'}); }catch(e){}
+  setTimeout(() => { try{ oc.close(); }catch(e){} }, 300);
 }
 function onJoin(c, d){
   const err = text => { try{ c.send({t: 'err', text}); }catch(e){} setTimeout(() => c.close(), 500); };
@@ -639,8 +696,11 @@ function onJoin(c, d){
     const same = game.players.find(x => x.name === name);
     if(same){
       const oc = conns.get(same.pid);
-      if(oc && oc.open) return err('같은 이름이 이미 들어와 있어요. 다른 이름을 써주세요.');
-      same.pid = pid; p = same; // 다른 기기에서 같은 이름으로 다시 들어온 경우
+      if(alive(oc)) return err('같은 이름이 이미 들어와 있어요. 다른 이름을 써주세요.');
+      // 다른 기기·브라우저(카톡 안 브라우저 → 사파리 등)에서 같은 이름으로 다시 들어온 경우
+      if(oc) bump(oc);
+      conns.delete(same.pid); lastSent.delete(same.pid);
+      same.pid = pid; p = same;
     }
   }
   if(!p){
@@ -650,7 +710,7 @@ function onJoin(c, d){
   }
   const old = conns.get(p.pid);
   c.pid = p.pid; conns.set(p.pid, c); lastSent.delete(p.pid);
-  if(old && old !== c) try{ old.close(); }catch(e){}
+  if(old && old !== c) bump(old);
   sync();
 }
 async function kick(i){
@@ -676,7 +736,7 @@ function doTrade(p, type, i, q){
     p.cash += q * price; h.qty -= q; h.cost = h.qty ? avg * h.qty : 0;
   }
   p.log.push({type, day: game.day, name: nm, qty: q, price});
-  return {ok: true, kind: 'trade', title: `${type === 'buy' ? '매수' : '매도'} 완료`, text: `${nm} ${fmt(q)}주를 ${type === 'buy' ? '샀어요' : '팔았어요'}.`, cash: p.cash};
+  return {ok: true, kind: 'trade', i, title: `${type === 'buy' ? '매수' : '매도'} 완료`, text: `${nm} ${fmt(q)}주를 ${type === 'buy' ? '샀어요' : '팔았어요'}.`, cash: p.cash};
 }
 function doInfo(p, tier, i){
   if(game.phase !== 'play') return {ok: false, text: '지금은 정보를 살 수 없어요.'};
@@ -684,7 +744,7 @@ function doInfo(p, tier, i){
   if(game.day === DAYS) return {ok: false, text: '마지막 해에는 살 정보가 없어요.'};
   const c = game.cfg.cost[tier];
   if(c > p.cash) return {ok: false, text: `현금이 부족해요. 이 정보는 ${manwon(c)}이에요.`};
-  const clue = {day: game.day, tier, ...makeClue(tier, i)};
+  const clue = {day: game.day, tier, i, ...makeClue(tier, i)};
   p.cash -= c; p.infoSpent += c; p.clues.push(clue);
   p.log.push({type: 'info', day: game.day, name: `${game.cfg.stocks[i].name} ${TIERS[tier].name}`, amount: c});
   return {ok: true, kind: 'info', clue, cash: p.cash};
@@ -757,7 +817,7 @@ function renderLobby(){
     drawQR(); bindAdmin();
   }
   $('#pcount').textContent = game.players.length;
-  $('#plist').innerHTML = game.players.map((p, i) => `<li><span><i class="dot ${conns.has(p.pid) ? 'on' : ''}"></i>${esc(p.name)}</span><button onclick="kick(${i})" aria-label="${esc(p.name)} 빼기">×</button></li>`).join('') ||
+  $('#plist').innerHTML = game.players.map((p, i) => `<li><span><i class="dot ${alive(conns.get(p.pid)) ? 'on' : ''}"></i>${esc(p.name)}</span><button onclick="kick(${i})" aria-label="${esc(p.name)} 빼기">×</button></li>`).join('') ||
     '<li style="grid-column:1/-1;color:var(--ink3);justify-content:center;border:0;padding:18px 0">아직 아무도 안 들어왔어요</li>';
   $('#startHint').textContent = game.players.length ? `${game.players.length}명, 한 사람당 ${won(settings.initialCash)}으로 시작해요. 시작하면 새 참가자는 못 들어와요.` : '참가자가 1명 이상 들어오면 시작할 수 있어요';
   $('#startBtn').disabled = !game.players.length;
@@ -861,6 +921,7 @@ function yearNewsHTML(){
 function renderPlay(){
   const d = game.day, cur = curPrices(), prev = d > 1 ? game.prices[d - 2] : null, last = d === DAYS;
   const ready = game.players.filter(p => p.ready).length, n = game.players.length;
+  const acts = game.players.flatMap(p => p.log.filter(l => l.day === d)), nInfo = acts.filter(l => l.type === 'info').length;
   $('#app').innerHTML = `<div class="wrap">
     ${masthead(`${yearStr(d)} 장이 열렸어요. 폰에서 정보를 사고 거래하세요.`)}
     ${yearNewsHTML()}
@@ -872,7 +933,8 @@ function renderPlay(){
       </section>
       <aside class="sheet">
         <div class="head"><h2>참가자</h2><span class="muted">${n}명 중 ${ready}명 거래 끝</span></div>
-        <ul class="roster">${game.players.map(p => `<li><span><i class="dot ${conns.has(p.pid) ? 'on' : ''}" title="${conns.has(p.pid) ? '접속 중' : '연결 끊김'}"></i>${esc(p.name)}</span>${p.ready ? '<span class="badge">거래 끝</span>' : '<span class="badge off">거래 중</span>'}</li>`).join('')}</ul>
+        <p class="muted" style="margin:-6px 0 10px;font-size:14px;font-weight:700">올해 거래 ${acts.length - nInfo}건, 정보 구매 ${nInfo}건</p>
+        <ul class="roster">${game.players.map(p => `<li><span><i class="dot ${alive(conns.get(p.pid)) ? 'on' : ''}" title="${alive(conns.get(p.pid)) ? '접속 중' : '연결 끊김'}"></i>${esc(p.name)}</span>${p.ready ? '<span class="badge">거래 끝</span>' : '<span class="badge off">거래 중</span>'}</li>`).join('')}</ul>
         <div class="closebox">
           <p>${last ? '마지막 해예요. 사건도 정보도 없고, 남은 거래를 마치면 최종 정산으로 넘어가요.' : '모두 거래를 마쳤으면 장을 마감하세요. 마감하면 올해 등락률과 찌라시의 정체가 공개돼요.'}</p>
           <button class="big" onclick="nextDay()">${last ? '마지막 장 마감하기' : `${yearStr(d)} 장 마감하기`}</button>
@@ -1007,7 +1069,7 @@ async function newGame(){
 }
 
 /* ===================== 참가자 ===================== */
-const P = {code: '', name: '', pid: '', state: 'connecting', stopped: false, attempt: 0, retry: null, conn: null, peer: null};
+const P = {code: '', name: '', pid: '', state: 'connecting', stopped: false, attempt: 0, retry: null, openT: null, busy: 0, lastPong: 0, conn: null, peer: null};
 let st = null;
 const pui = {tab: 'trade', qty: {}, fresh: null};
 
@@ -1035,14 +1097,18 @@ function connect(){
   const pr = P.peer = new Peer({debug: 0});
   const lost = () => {
     if(my !== P.attempt || P.stopped) return;
+    clearTimeout(P.openT);
     if(P.state === 'online') P.state = 'reconnecting';
     renderPlayer();
     clearTimeout(P.retry); P.retry = setTimeout(connect, 3000);
   };
+  // 연결이 끝내 안 열리는 경우(신호 서버 먹통, 와이파이가 막음)에도 멈춰 있지 않게
+  clearTimeout(P.openT); P.openT = setTimeout(() => { if(my === P.attempt && P.state !== 'online') lost(); }, 12000);
   pr.on('open', () => {
     if(my !== P.attempt) return;
-    const c = P.conn = pr.connect(hostId(P.code), {reliable: true, serialization: 'json'});
-    c.on('open', () => { if(my !== P.attempt) return; P.state = 'online'; P.lastPong = Date.now(); c.send({t: 'join', name: P.name, pid: P.pid}); renderPlayer(); });
+    // json 방식은 16KB 넘는 메시지를 말없이 버린다. 단서·거래가 쌓이면 화면이 멈추던 원인이라 쪼개 보내는 binary로
+    const c = P.conn = pr.connect(hostId(P.code), {reliable: true, serialization: 'binary'});
+    c.on('open', () => { if(my !== P.attempt) return; clearTimeout(P.openT); P.state = 'online'; P.lastPong = Date.now(); c.send({t: 'join', name: P.name, pid: P.pid}); renderPlayer(); });
     c.on('data', d => { if(my === P.attempt) onHostMsg(d); });
     c.on('close', lost);
     c.on('error', lost);
@@ -1057,7 +1123,7 @@ setInterval(() => {
 }, 4000);
 // 응답 오기 전 연타 막기. 8초 안에 답이 없으면 연결을 다시 잡는다
 function prequest(o){
-  if(P.busy) return notice('처리 중이에요', '앞에서 누른 주문이 끝나면 다시 눌러주세요.');
+  if(P.busy) return toast('처리 중이에요', '앞에서 누른 주문이 끝나면 다시 눌러주세요.');
   if(!psend(o)) return;
   P.busy = setTimeout(() => { P.busy = 0; if(P.stopped) return; notice('응답이 늦어요', '연결을 다시 잡는 중이에요. 다시 연결되면 거래 기록을 확인하고 필요하면 한 번 더 해주세요.', 'bad'); connect(); }, 8000);
 }
@@ -1082,9 +1148,9 @@ function onHostMsg(d){
     if(prev) phaseNotice(prev, d);
   }else if(d.t === 'msg'){
     if(!d.ok) notice('할 수 없어요', esc(d.text || ''), 'bad');
-    else if(d.kind === 'trade'){ pui.qty = {}; renderPlayer(); notice(esc(d.title), `${esc(d.text)}<br>남은 현금 <b>${won(d.cash)}</b>`); }
-    else if(d.kind === 'info' && d.clue) popup({title: '새 단서를 얻었어요', html: clueCard(d.clue, 'fresh') + `<p style="margin:12px 0 0">남은 현금 <b>${won(d.cash)}</b></p>`, ok: '수첩에 넣기'})
-      .then(() => { pui.tab = 'note'; pui.fresh = st && st.me ? st.me.clues.length - 1 : null; renderPlayer(); });
+    else if(d.kind === 'trade'){ delete pui.qty[d.i]; renderPlayer(); toast(esc(d.title), `${esc(d.text)} 남은 현금 ${won(d.cash)}`); }
+    else if(d.kind === 'info' && d.clue) popup({title: '새 단서를 얻었어요', html: clueCard(d.clue, 'fresh') + `<p style="margin:12px 0 0">남은 현금 <b>${won(d.cash)}</b>. 수첩에 저장했어요.</p>`, ok: '계속 고르기', cancel: '수첩 보기', dismiss: true})
+      .then(stay => { if(stay) return; pui.tab = 'note'; pui.fresh = st && st.me ? st.me.clues.length - 1 : null; renderPlayer(); scrollTo(0, 0); });
   }else if(d.t === 'err' || d.t === 'closed'){
     P.stopped = true; P.attempt++; clearTimeout(P.retry);
     if(P.peer) try{ P.peer.destroy(); }catch(e){}
@@ -1161,28 +1227,37 @@ function renderPlayerPlay(){
   let body;
   if(pui.tab === 'trade'){
     body = `<div class="srows">${S.map((s, i) => {
-      const ch = prev ? (cur[i] / prev[i] - 1) * 100 : null, mx = Math.floor(me.cash / cur[i]);
+      const ch = prev ? (cur[i] / prev[i] - 1) * 100 : null, mx = Math.floor(me.cash / cur[i]), h = me.hold[i];
+      const avg = h.qty ? h.cost / h.qty : 0, gain = h.qty ? h.qty * cur[i] - h.cost : 0;
       return `<div class="st">
         <div class="top"><span class="nm"><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}</span><span class="px">${fmt(cur[i])}<small style="font-family:var(--body);font-size:13px;color:var(--ink3)"> 원</small></span></div>
-        <div class="sub"><span>보유 ${me.hold[i].qty ? fmt(me.hold[i].qty) + '주' : '없음'}</span><span class="${ch == null ? 'flat' : cls(ch)}">${ch == null ? '시작가' : '작년 대비 ' + pct(ch)}</span></div>
-        <div class="act"><input data-q="${i}" type="number" min="1" step="1" inputmode="numeric" placeholder="수량" aria-label="${esc(s.name)} 수량" value="${pui.qty[i] || ''}" oninput="pui.qty[${i}]=Math.max(0,Math.floor(+this.value)||0)"><button class="sm buy" onclick="pTrade('buy',${i})">매수</button><button class="sm sell" onclick="pTrade('sell',${i})">매도</button></div>
-        <div class="quick"><button class="chip" onclick="pSetQty(${i},${mx})" ${mx ? '' : 'disabled'}>최대 매수 ${fmt(mx)}주</button>${me.hold[i].qty ? `<button class="chip" onclick="pSetQty(${i},${me.hold[i].qty})">전부 매도 ${fmt(me.hold[i].qty)}주</button>` : ''}</div>
+        <div class="sub"><span>보유 ${h.qty ? fmt(h.qty) + '주' : '없음'}</span><span class="${ch == null ? 'flat' : cls(ch)}">${ch == null ? '시작가' : '작년 대비 ' + pct(ch)}</span></div>
+        ${h.qty ? `<div class="pl"><span>평균 매입가 ${won(avg)}</span><b class="${cls(gain)}">${sgnWon(gain)} (${pct(gain / h.cost * 100)})</b></div>` : ''}
+        <div class="act"><input data-q="${i}" type="number" min="1" step="1" inputmode="numeric" placeholder="수량" aria-label="${esc(s.name)} 수량" value="${pui.qty[i] || ''}" oninput="pSetQty(${i},Math.max(0,Math.floor(+this.value)||0),true)"><button class="sm buy" onclick="pTrade('buy',${i})">매수</button><button class="sm sell" onclick="pTrade('sell',${i})">매도</button></div>
+        <div class="quick"><button class="chip" onclick="pSetQty(${i},${mx})" ${mx ? '' : 'disabled'}>최대 매수 ${fmt(mx)}주</button>${h.qty ? `<button class="chip" onclick="pSetQty(${i},${h.qty})">전부 매도 ${fmt(h.qty)}주</button>` : ''}<span class="amt" data-amt="${i}">${pui.qty[i] ? '= ' + won(pui.qty[i] * cur[i]) : ''}</span></div>
       </div>`;
     }).join('')}</div><div class="note-line">${yearStr(d)} 가격으로 바로 체결돼요. 수량은 1주 단위예요.</div>`;
   }else if(pui.tab === 'info'){
     body = d === DAYS
       ? `<div class="empty">마지막 해라 더 살 정보가 없어요. 이제 남은 건 거래뿐이에요.</div>`
       : `<div class="tiers">${Object.keys(TIERS).map(k => {
-          const t = TIERS[k], c = st.cost[k], poor = c > me.cash;
+          const t = TIERS[k], c = st.cost[k], poor = c > me.cash, had = i => me.clues.filter(x => x.day === d && x.tier === k && x.i === i).length;
           return `<div class="tier"><div class="tier-top"><h3>${t.name}</h3><span class="cost">${manwon(c)}</span></div><p>${t.desc}</p>
-            <div class="picks">${S.map((s, i) => `<button onclick="pInfo('${k}',${i})" ${poor ? 'disabled' : ''}><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}</button>`).join('')}</div></div>`;
+            <div class="picks">${S.map((s, i) => `<button onclick="pInfo('${k}',${i})" ${poor ? 'disabled' : ''}><i class="sw" style="--c:${esc(s.color)}"></i>${esc(s.name)}${had(i) ? `<span class="cnt" aria-label="올해 ${had(i)}번 샀음">${had(i)}</span>` : ''}</button>`).join('')}</div></div>`;
         }).join('')}</div><div class="note-line">정보값은 바로 현금에서 빠지고 되돌릴 수 없어요. 단서는 ${yearStr(d)}에 대한 거예요.</div>`;
   }else{
     const byYear = {};
     me.clues.forEach((c, idx) => (byYear[c.day] = byYear[c.day] || []).push({...c, idx}));
     const years = Object.keys(byYear).map(Number).sort((a, b) => b - a);
-    body = (years.length ? years.map(y => `<div class="yearhead">${yearStr(y)} 단서${y === d ? ' (올해)' : ' (지난 해)'}</div>
-      <ul class="clues">${byYear[y].slice().reverse().map(c => `<li>${clueCard(c, `${y < d ? 'old' : ''} ${c.idx === pui.fresh ? 'fresh' : ''}`)}</li>`).join('')}</ul>`).join('')
+    // 같은 종목 단서끼리 모아야 서로 맞춰보기 쉽다
+    const byStock = (list, y) => {
+      const g = {};
+      list.forEach(c => (g[validIdx(c.i) ? c.i : 'x'] = g[validIdx(c.i) ? c.i : 'x'] || []).push(c));
+      return Object.keys(g).sort((a, b) => (a === 'x') - (b === 'x') || a - b).map(k => `
+        ${k === 'x' ? '' : `<div class="cstock"><i class="sw" style="--c:${esc(S[k].color)}"></i>${esc(S[k].name)}</div>`}
+        <ul class="clues">${g[k].slice().reverse().map(c => `<li>${clueCard(c, `${y < d ? 'old' : ''} ${c.idx === pui.fresh ? 'fresh' : ''}`)}</li>`).join('')}</ul>`).join('');
+    };
+    body = (years.length ? years.map(y => `<div class="yearhead">${yearStr(y)} 단서${y === d ? ' (올해)' : ' (지난 해)'}</div>${byStock(byYear[y], y)}`).join('')
       : `<div class="empty">아직 모은 단서가 없어요. 정보 탭에서 첫 단서를 사보세요.</div>`) +
       (me.log.length ? `<div class="yearhead">거래 기록</div><table style="font-size:14px"><tbody>${[...me.log].reverse().map(l => `<tr>
         <td class="muted" style="white-space:nowrap">${yearStr(l.day)}</td>
@@ -1203,7 +1278,13 @@ function renderPlayerPlay(){
   </div>
   <div class="readybar"><button class="${me.ready ? 'line' : ''} big" onclick="pReady()">${me.ready ? '거래 끝냄 (눌러서 취소)' : `${yearStr(d)} 거래 끝냈어요`}</button></div>`;
 }
-function pSetQty(i, q){ pui.qty[i] = q; const el = document.querySelector(`[data-q="${i}"]`); if(el) el.value = q; }
+// 수량이 바뀌면 칸과 합계만 고친다 (다시 그리면 입력 중인 키보드가 닫히니까)
+function pSetQty(i, q, typing){
+  pui.qty[i] = q;
+  const el = document.querySelector(`[data-q="${i}"]`), amt = document.querySelector(`[data-amt="${i}"]`);
+  if(el && !typing) el.value = q || '';
+  if(amt) amt.textContent = q && st ? '= ' + won(q * st.prices[st.day - 1][i]) : '';
+}
 function pTab(t){ pui.tab = t; pui.fresh = null; renderPlayer(); }
 function showYear(){ if(st && st.year) notice(`${yearStr(st.day)} 소식`, yearBox(st.year)); }
 async function pTrade(type, i){
@@ -1219,7 +1300,7 @@ async function pInfo(tier, i){
 }
 function pReady(){
   const v = !st.me.ready;
-  if(psend({t: 'ready', v})) notice(v ? '거래 끝으로 표시했어요' : '다시 거래 중이에요', v ? '사회자가 장을 마감할 때까지 기다려주세요. 마감 전에는 더 거래해도 돼요.' : '거래를 마치면 다시 눌러주세요.');
+  if(psend({t: 'ready', v})) toast(v ? '거래 끝으로 표시했어요' : '다시 거래 중이에요', v ? '마감 전에는 더 거래해도 돼요.' : '거래를 마치면 다시 눌러주세요.');
 }
 
 // 화면이 꺼지면 폰이 연결을 끊으므로 게임 중엔 화면을 켜 둔다
@@ -1232,7 +1313,12 @@ document.addEventListener('click', keepAwake);
 document.addEventListener('visibilitychange', () => {
   if(document.visibilityState !== 'visible') return;
   keepAwake();
-  if(role === 'player' && !P.stopped && P.peer && Date.now() - (P.lastPong || 0) > 6000) connect(); // 다른 앱 갔다 오면 바로 다시 연결
+  // 다른 앱에 갔다 오면 연결이 살아있는지 바로 물어보고, 2.5초 안에 답이 없을 때만 다시 연결
+  if(role !== 'player' || P.stopped || !P.peer) return;
+  if(P.state !== 'online' || !P.conn || !P.conn.open) return connect();
+  const asked = Date.now();
+  try{ P.conn.send({t: 'ping'}); }catch(e){}
+  setTimeout(() => { if(role === 'player' && !P.stopped && P.state === 'online' && P.lastPong < asked) connect(); }, 2500);
 });
 
 boot();
